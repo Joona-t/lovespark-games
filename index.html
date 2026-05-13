@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoveSpark GAMES ✦ Kawaii Arcade</title>
+<title>LoveSpark GAMES ✦ Kawaii Arcade ✦</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -17,6 +17,32 @@
   --bg:      #06000f;
   --bg2:     #0e0020;
   --white:   #fff0f8;
+
+  /* Kawaii hero palette — Sparky's Vanity (3-image reference combo) */
+  --kw-bg:        #F1E8FB;  /* lavender cream — hero background */
+  --kw-bg2:       #FFE4F4;  /* warm pink-cream gradient stop */
+  --kw-cream:     #FFF4E6;  /* cream highlights */
+  --kw-pink:      #FFB8D9;  /* soft pink fills */
+  --kw-rose:      #FF8FB1;  /* mirror frame light */
+  --kw-rose-deep: #FF5C8A;  /* mirror frame deep + titles */
+  --kw-rose-dark: #C73E6E;  /* deepest pink edge */
+  --kw-lilac:     #E8D4F5;  /* desk underside, lavender accents */
+  --kw-purple:    #9D4EDD;  /* Game Boy body, deep accents */
+  --kw-mint:      #B6E8C9;  /* Nokia screen */
+  --kw-ink:       #3A1F4B;  /* primary body text (passes AA on --kw-bg) */
+  --kw-charcoal:  #2E1A3D;  /* deeper text */
+}
+
+/* OpenDyslexic — per LoveSpark rule #12 */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('assets/fonts/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('assets/fonts/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,10 +143,6 @@ nav {
 /* Shared planet infrastructure */
 .planet-jupiter, .planet-venus, .planet-neptune {
   position: absolute; border-radius: 50%; overflow: hidden;
-  will-change: transform, filter;
-}
-.planet-saturn {
-  will-change: transform, filter;
 }
 .planet-surface {
   position: absolute; inset: 0; border-radius: 50%;
@@ -136,125 +158,100 @@ nav {
   top: 0; left: 50%; transform: translateX(-50%);
 }
 
-/* ─── KEYFRAMES — PSYCHEDELIC TRANCE ──────────────────────────────────────── */
+/* ─── KEYFRAMES ───────────────────────────────────────────────────────────── */
 
 @keyframes trancepulse {
-  0%   { filter: hue-rotate(0deg)   brightness(1);    }
-  25%  { filter: hue-rotate(90deg)  brightness(1.12); }
-  50%  { filter: hue-rotate(180deg) brightness(1.05); }
-  75%  { filter: hue-rotate(270deg) brightness(1.15); }
-  100% { filter: hue-rotate(360deg) brightness(1);    }
+  from { transform: scale(1);    filter: hue-rotate(0deg)  brightness(1); }
+  to   { transform: scale(1.04); filter: hue-rotate(30deg) brightness(1.08); }
 }
 @keyframes surfacedrift {
   from { background-position: 0px 0px; }
-  to   { background-position: 40px 40px; }
+  to   { background-position: 20px 20px; }
 }
 @keyframes ringtilt {
-  0%   { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(0deg);  filter: hue-rotate(0deg); }
-  50%  { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(4deg);  filter: hue-rotate(40deg); }
-  100% { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(-2deg); filter: hue-rotate(0deg); }
+  from { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(0deg); }
+  to   { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(3deg); }
 }
 @keyframes venusSpin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
-@keyframes plasmaswirl {
-  0%   { background-position: 0% 0%;   }
-  25%  { background-position: 100% 25%; }
-  50%  { background-position: 50% 100%; }
-  75%  { background-position: 0% 75%;   }
-  100% { background-position: 0% 0%;    }
-}
-@keyframes auraglow-warm {
-  0%   { box-shadow: 0 0 30px rgba(255,20,147,.6),  0 0 60px rgba(255,20,147,.3),  0 0 120px rgba(255,20,147,.1); }
-  33%  { box-shadow: 0 0 35px rgba(192,132,252,.6),  0 0 70px rgba(192,132,252,.3),  0 0 130px rgba(192,132,252,.1); }
-  66%  { box-shadow: 0 0 30px rgba(0,240,255,.5),    0 0 60px rgba(0,240,255,.25),   0 0 120px rgba(0,240,255,.08); }
-  100% { box-shadow: 0 0 30px rgba(255,20,147,.6),  0 0 60px rgba(255,20,147,.3),  0 0 120px rgba(255,20,147,.1); }
-}
-@keyframes auraglow-cool {
-  0%   { box-shadow: 0 0 30px rgba(0,100,255,.6),   0 0 60px rgba(0,100,255,.3),   0 0 120px rgba(0,100,255,.1); }
-  33%  { box-shadow: 0 0 35px rgba(180,20,255,.6),   0 0 70px rgba(180,20,255,.3),  0 0 130px rgba(180,20,255,.1); }
-  66%  { box-shadow: 0 0 30px rgba(0,240,255,.5),    0 0 60px rgba(0,240,255,.25),  0 0 120px rgba(0,240,255,.08); }
-  100% { box-shadow: 0 0 30px rgba(0,100,255,.6),   0 0 60px rgba(0,100,255,.3),   0 0 120px rgba(0,100,255,.1); }
-}
-
 
 /* ─── JUPITER ─────────────────────────────────────────────────────────────── */
 
 .planet-jupiter {
   background:
-    radial-gradient(ellipse at 35% 30%, rgba(255,240,200,.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 35% 30%, rgba(255,240,200,.55) 0%, transparent 55%),
     repeating-linear-gradient(180deg,
-      #d4773a 0px, #ff9944 6px, #e8c99a 6px, #ffcc66 12px,
-      #a0522d 12px, #c8553a 18px, #ff6eb4 18px, rgba(255,110,180,.4) 20px,
-      #d4956e 20px, #e8a060 26px, #e8dcc8 26px, #ffd488 32px,
-      #9b4e2e 32px, #c8773a 38px, #b89060 38px, #cc8844 44px
+      #c8773a 0px, #c8773a 8px, #e8c99a 8px, #e8c99a 16px,
+      #a0522d 16px, #a0522d 22px, #d4956e 22px, #d4956e 30px,
+      #e8dcc8 30px, #e8dcc8 36px, #9b4e2e 36px, #9b4e2e 44px,
+      #c8773a 44px, #c8773a 52px, #b89060 52px, #b89060 60px
     ),
-    linear-gradient(100deg, #7a3520, #d4773a 40%, #ff1493 70%, #7c3aed 100%);
+    linear-gradient(100deg, #7a3520, #c8773a 50%, #7c3aed 100%);
+  box-shadow:
+    0 0 20px rgba(200,119,58,.80), 0 0 45px rgba(200,119,58,.55),
+    0 0 80px rgba(200,80,20,.35),
+    4px 4px 25px rgba(255,20,147,.45), -4px -4px 25px rgba(0,200,180,.25),
+    0 0 120px rgba(124,58,237,.15);
   animation:
     floatorb var(--t) ease-in-out infinite alternate,
-    trancepulse 14s linear infinite,
-    auraglow-warm 6s ease-in-out infinite;
-  animation-delay: 0s, 0s, -1s;
+    trancepulse 7s ease-in-out infinite alternate;
+  animation-delay: 0s, 0s;
   opacity: .92;
 }
 .planet-jupiter::before {
   content: ''; position: absolute;
   width: 32px; height: 20px; border-radius: 50%;
-  background: radial-gradient(ellipse at 40% 40%, #ff4400, #ff1493 40%, #8b1a00 80%, transparent 100%);
+  background: radial-gradient(ellipse at 40% 40%, #ff6b35, #d4380d 40%, #8b1a00 80%, transparent 100%);
   top: 58%; left: 52%; transform: translate(-50%, -50%);
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.5), 0 0 12px rgba(255,20,147,.8), 0 0 24px rgba(255,80,20,.4);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.5), 0 0 8px rgba(255,80,20,.6);
   z-index: 2;
 }
 .planet-jupiter .planet-surface {
   background: repeating-linear-gradient(180deg,
-    rgba(255,180,80,.15) 0px, rgba(255,110,180,.1) 6px,
-    rgba(100,30,10,.18) 6px, rgba(124,58,237,.08) 12px
+    rgba(255,180,80,.12) 0px, rgba(255,180,80,.08) 8px,
+    rgba(100,30,10,.15) 8px, rgba(100,30,10,.08) 16px
   );
-  background-size: 100% 44px;
+  background-size: 100% 60px;
   mix-blend-mode: soft-light;
-  animation: surfacedrift 8s ease-in-out infinite alternate;
 }
 
 /* ─── VENUS ───────────────────────────────────────────────────────────────── */
 
 .planet-venus {
   background: radial-gradient(ellipse at 35% 30%,
-    rgba(255,245,200,.95) 0%, rgba(255,180,100,.85) 25%,
-    rgba(255,110,180,.5) 50%, rgba(220,100,40,.95) 75%, rgba(180,50,80,1) 100%
+    rgba(255,245,200,.9) 0%, rgba(255,200,120,.8) 30%,
+    rgba(220,140,60,.9) 60%, rgba(180,80,40,1) 100%
   );
+  box-shadow:
+    0 0 18px rgba(255,180,80,.85), 0 0 40px rgba(255,140,60,.60),
+    0 0 70px rgba(220,100,40,.35),
+    4px 4px 18px rgba(255,105,180,.50), -4px -4px 18px rgba(255,200,100,.40),
+    0 0 90px rgba(255,150,50,.12);
   animation:
     floatorb var(--t) ease-in-out infinite alternate,
-    trancepulse 16s linear infinite,
-    auraglow-warm 5s ease-in-out infinite;
-  animation-delay: 0s, -2.3s, -3s;
+    trancepulse 7s ease-in-out infinite alternate;
+  animation-delay: 0s, -2.3s;
   opacity: .88;
 }
 .planet-venus::before {
   content: ''; position: absolute;
-  width: 150%; height: 150%; top: -25%; left: -25%;
+  width: 140%; height: 140%; top: -20%; left: -20%;
   border-radius: 50%;
-  background:
-    conic-gradient(from 0deg,
-      rgba(255,255,200,0) 0deg, rgba(255,20,147,.3) 45deg,
-      rgba(255,255,200,0) 90deg, rgba(255,200,100,.25) 135deg,
-      rgba(255,255,200,0) 180deg, rgba(192,132,252,.2) 225deg,
-      rgba(255,255,200,0) 270deg, rgba(255,180,80,.3) 315deg,
-      rgba(255,255,200,0) 360deg
-    ),
-    conic-gradient(from 180deg,
-      transparent 0deg, rgba(0,240,255,.12) 60deg,
-      transparent 120deg, rgba(255,20,147,.1) 180deg,
-      transparent 240deg, rgba(255,229,102,.08) 300deg,
-      transparent 360deg
-    );
-  animation: venusSpin 10s linear infinite;
+  background: conic-gradient(from 0deg,
+    rgba(255,255,200,0) 0deg, rgba(255,220,150,.25) 60deg,
+    rgba(255,255,200,0) 120deg, rgba(220,160,80,.20) 180deg,
+    rgba(255,255,200,0) 240deg, rgba(255,210,130,.15) 300deg,
+    rgba(255,255,200,0) 360deg
+  );
+  animation: venusSpin 14s linear infinite;
   mix-blend-mode: screen;
   pointer-events: none;
 }
 .planet-venus .planet-surface {
-  background: radial-gradient(ellipse at 60% 65%, rgba(255,20,147,.2) 0%, rgba(180,80,20,.15) 40%, transparent 70%);
-  animation: surfacedrift 9s ease-in-out infinite alternate;
+  background: radial-gradient(ellipse at 60% 65%, rgba(180,80,20,.3) 0%, transparent 60%);
+  animation: surfacedrift 14s ease-in-out infinite alternate;
   mix-blend-mode: multiply;
 }
 
@@ -262,35 +259,37 @@ nav {
 
 .planet-saturn {
   background:
-    radial-gradient(ellipse at 50% 8%,  rgba(255,245,200,.75) 0%, transparent 45%),
-    radial-gradient(ellipse at 50% 92%, rgba(255,240,190,.55) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 8%,  rgba(255,245,200,.70) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 92%, rgba(255,240,190,.50) 0%, transparent 40%),
     radial-gradient(ellipse at 32% 28%, rgba(255,250,220,.85) 0%, transparent 52%),
     repeating-linear-gradient(180deg,
-      #d4a830 0px, #ffcc44 5px, #e8c96a 5px, #ffe066 10px,
-      #c8922a 10px, #ff6eb4 11px, rgba(255,110,180,.25) 12px, #e0b850 12px, #ffd455 18px,
-      #b8802a 18px, #d4a830 24px, #c8922a 24px, #e8c96a 30px
+      #d4a830 0px, #d4a830 6px, #e8c96a 6px, #e8c96a 12px,
+      #c8922a 12px, #c8922a 18px, #e0b850 18px, #e0b850 24px,
+      #b8802a 24px, #b8802a 30px, #d4a830 30px, #d4a830 36px
     ),
-    linear-gradient(160deg, #8b5e1a, #d4a830 35%, #ff1493 65%, #7c3aed 100%);
-  animation:
-    trancepulse 16s linear infinite,
-    auraglow-warm 7s ease-in-out infinite;
-  animation-delay: -1.1s, -2s;
+    linear-gradient(160deg, #8b5e1a, #c8922a 50%, #7a4a10);
+  box-shadow:
+    0 0 25px rgba(212,168,48,.90), 0 0 55px rgba(212,168,48,.65),
+    0 0 100px rgba(200,130,40,.40),
+    5px 5px 30px rgba(0,220,180,.50), -5px -5px 30px rgba(0,180,220,.40),
+    0 0 160px rgba(0,200,180,.18), 0 0 200px rgba(212,168,48,.08);
+  animation: trancepulse 7s ease-in-out infinite alternate;
+  animation-delay: -1.1s;
   opacity: .95;
 }
 .planet-saturn::before {
   content: ''; position: absolute;
   width: 40px; height: 24px; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255,240,160,.7) 0%, rgba(255,200,80,.4) 50%, transparent 100%);
+  background: radial-gradient(ellipse, rgba(255,240,160,.6) 0%, rgba(200,170,80,.3) 50%, transparent 100%);
   top: 6%; left: 50%; transform: translateX(-50%);
 }
 .planet-saturn .planet-surface {
   background: repeating-linear-gradient(180deg,
-    rgba(255,220,100,.12) 0px, rgba(255,110,180,.06) 5px,
-    rgba(150,90,10,.14) 5px, rgba(124,58,237,.05) 10px
+    rgba(255,220,100,.10) 0px, rgba(255,220,100,.06) 6px,
+    rgba(150,90,10,.12) 6px, rgba(150,90,10,.06) 12px
   );
-  background-size: 100% 30px;
+  background-size: 100% 36px;
   mix-blend-mode: soft-light;
-  animation: surfacedrift 8s ease-in-out infinite alternate;
 }
 
 .saturn-ring {
@@ -301,17 +300,15 @@ nav {
   transform: translate(-50%, -50%) rotateX(72deg);
   background: radial-gradient(ellipse at center,
     transparent 28%,
-    rgba(255,20,147,.12) 31%, rgba(255,200,100,.6) 36%,
-    rgba(255,230,140,.85) 42%, rgba(0,240,255,.3) 47%,
-    rgba(212,168,48,.75) 52%, rgba(192,132,252,.3) 58%,
-    rgba(180,130,40,.50) 63%, rgba(0,200,255,.15) 70%,
-    rgba(100,70,20,.12) 78%, transparent 88%
+    rgba(212,168,48,.15) 32%, rgba(232,200,100,.65) 40%,
+    rgba(255,230,140,.85) 47%, rgba(212,168,48,.75) 54%,
+    rgba(180,130,40,.50) 60%, rgba(140,100,30,.30) 68%,
+    rgba(100,70,20,.12) 76%, transparent 85%
   );
   box-shadow:
-    0 0 25px rgba(212,168,48,.5), 0 0 50px rgba(212,168,48,.25),
-    0 2px 16px rgba(0,240,255,.35), 0 -2px 16px rgba(255,20,147,.3),
-    0 0 80px rgba(192,132,252,.12);
-  animation: ringtilt 8s ease-in-out infinite alternate;
+    0 0 20px rgba(212,168,48,.40), 0 0 40px rgba(212,168,48,.20),
+    0 2px 12px rgba(0,220,180,.25), 0 -2px 12px rgba(0,180,220,.20);
+  animation: ringtilt 9s ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 1;
 }
@@ -320,34 +317,36 @@ nav {
 
 .planet-neptune {
   background:
-    radial-gradient(ellipse at 30% 25%, rgba(100,200,255,.8) 0%, transparent 45%),
+    radial-gradient(ellipse at 30% 25%, rgba(100,180,255,.75) 0%, transparent 45%),
     repeating-linear-gradient(175deg,
-      #1a2e8c 0px, #2244cc 4px, #0e1f6e 4px, #4400cc 8px,
-      #2a50cc 8px, #00ccff 9px, rgba(0,240,255,.3) 10px,
-      #1a2e8c 10px, #3344aa 14px, #0e1f6e 14px, #2a50cc 18px
+      #1a2e8c 0px, #1a2e8c 5px, #2244b8 5px, #2244b8 10px,
+      #0e1f6e 10px, #0e1f6e 15px, #2a50cc 15px, #2a50cc 20px
     ),
-    linear-gradient(120deg, #060a2e, #7c3aed 40%, #0a0a40 70%, #00f0ff 100%);
+    linear-gradient(120deg, #060a2e, #1a2e8c 50%, #0a0a40);
+  box-shadow:
+    0 0 16px rgba(30,80,220,.90), 0 0 36px rgba(30,80,220,.65),
+    0 0 65px rgba(20,50,200,.40),
+    4px 4px 20px rgba(180,20,255,.50), -4px -4px 20px rgba(0,240,255,.45),
+    0 0 100px rgba(100,20,200,.15), 0 0 130px rgba(0,100,255,.08);
   animation:
     floatorb var(--t) ease-in-out infinite alternate,
-    trancepulse 12s linear infinite,
-    auraglow-cool 5s ease-in-out infinite;
-  animation-delay: 0s, -4.7s, 0s;
+    trancepulse 7s ease-in-out infinite alternate;
+  animation-delay: 0s, -4.7s;
   opacity: .87;
 }
 .planet-neptune::before {
   content: ''; position: absolute;
   width: 18px; height: 11px; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0,240,255,.6) 0%, rgba(124,58,237,.4) 50%, transparent 100%);
+  background: radial-gradient(ellipse, rgba(8,15,80,.8) 0%, rgba(15,30,120,.4) 60%, transparent 100%);
   top: 45%; left: 38%; transform: translate(-50%, -50%);
-  box-shadow: 0 0 8px rgba(0,240,255,.6), 0 0 16px rgba(124,58,237,.3);
 }
 .planet-neptune .planet-surface {
   background: repeating-linear-gradient(175deg,
-    rgba(0,240,255,.1) 0px, rgba(0,100,255,.06) 4px,
-    rgba(124,58,237,.12) 4px, rgba(180,20,255,.06) 8px
+    rgba(0,100,255,.08) 0px, rgba(0,100,255,.05) 5px,
+    rgba(80,0,180,.10) 5px, rgba(80,0,180,.05) 10px
   );
-  background-size: 100% 24px;
-  animation: surfacedrift 7s ease-in-out infinite alternate;
+  background-size: 100% 30px;
+  animation: surfacedrift 12s ease-in-out infinite alternate;
   animation-delay: -4s;
   mix-blend-mode: soft-light;
 }
@@ -357,14 +356,11 @@ nav {
 @media (prefers-reduced-motion: reduce) {
   .planet-jupiter, .planet-venus, .planet-saturn,
   .planet-neptune, .planet-saturn-wrap, .planet-surface,
-  .saturn-ring, .planet-venus::before,
-  .planet-jupiter::before, .planet-saturn::before,
-  .planet-neptune::before { animation: none !important; }
-  .planet-jupiter     { transform: translateY(-14px); filter: none; }
-  .planet-venus       { transform: translateY(-10px); filter: none; }
+  .saturn-ring, .planet-venus::before { animation: none; }
+  .planet-jupiter     { transform: translateY(-14px); }
+  .planet-venus       { transform: translateY(-10px); }
   .planet-saturn-wrap { transform: translateY(-12px); }
-  .planet-saturn      { filter: none; }
-  .planet-neptune     { transform: translateY(-16px); filter: none; }
+  .planet-neptune     { transform: translateY(-16px); }
 }
 @media (max-width: 900px) {
   .planet-saturn-wrap { transform: scale(.65); transform-origin: bottom right; }
@@ -556,9 +552,692 @@ footer {
   .nav-links { display: none; }
   .games-wrap, .ext-wrap { padding: 60px 20px; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KAWAII HERO — Sparky's Vanity
+   Light pastel kawaii world above the dark vaporwave grid.
+   Combines the 3 reference images: Nokia phone screen, mirror+lipgloss, kawaii
+   desk with milk carton + Game Boy + sparkles.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.hero--kawaii {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  padding: 100px 24px 60px;
+  background:
+    radial-gradient(ellipse 800px 600px at 50% 25%, var(--kw-bg2) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 15% 75%, var(--kw-lilac) 0%, transparent 60%),
+    radial-gradient(ellipse 700px 500px at 85% 80%, var(--kw-cream) 0%, transparent 60%),
+    var(--kw-bg);
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  cursor: auto;
+  font-family: 'OpenDyslexic', system-ui, -apple-system, sans-serif;
+}
+
+/* Hide the custom-cursor mix-blend ring on the light hero (visual clash) */
+.hero--kawaii ~ * { /* placeholder, real toggle handled in JS */ }
+
+.kw-titlebar { text-align: center; margin-bottom: 28px; position: relative; z-index: 2; }
+.kw-tag {
+  display: inline-block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px; letter-spacing: 6px;
+  color: var(--kw-rose-deep);
+  background: var(--kw-cream);
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(255,92,138,.18), 0 2px 6px rgba(157,78,221,.15);
+  margin-bottom: 16px;
+  animation: kw-fade-up .8s ease both;
+}
+.kw-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 11vw, 130px);
+  letter-spacing: 4px;
+  line-height: .88;
+  background: linear-gradient(180deg, var(--kw-rose) 0%, var(--kw-rose-deep) 65%, var(--kw-rose-dark) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter:
+    drop-shadow(0 3px 0 var(--kw-cream))
+    drop-shadow(0 6px 0 rgba(255,184,217,.5))
+    drop-shadow(0 10px 18px rgba(255,92,138,.3));
+  margin: 0 auto 10px;
+  animation: kw-fade-up .8s .1s ease both;
+}
+.kw-title .sparkle {
+  display: inline-block;
+  font-size: .55em;
+  vertical-align: 0.3em;
+  -webkit-text-fill-color: var(--kw-rose-deep);
+  filter: drop-shadow(0 0 8px rgba(255,184,217,.8));
+  animation: kw-spin 6s linear infinite;
+}
+.kw-sub {
+  font-family: 'OpenDyslexic', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  letter-spacing: .8px;
+  color: var(--kw-ink);
+  max-width: 580px;
+  margin: 0 auto;
+  animation: kw-fade-up .8s .2s ease both;
+}
+
+/* Scene — relative container with absolutely-positioned vanity props */
+.kw-scene {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 540px;
+  margin: 12px auto 0;
+}
+
+/* Desk surface (curved pink shape at the bottom of the scene) */
+.kw-desk {
+  position: absolute;
+  bottom: 0; left: -10%; right: -10%;
+  height: 140px;
+  background:
+    linear-gradient(180deg, var(--kw-pink) 0%, var(--kw-rose) 60%, var(--kw-rose-deep) 100%);
+  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+  box-shadow:
+    inset 0 6px 0 rgba(255,255,255,.45),
+    inset 0 -10px 0 rgba(180,40,80,.25),
+    0 -8px 28px rgba(255,92,138,.2);
+}
+.kw-desk::before {
+  /* lavender shadow under the desk lip */
+  content: '';
+  position: absolute;
+  left: 4%; right: 4%; bottom: -16px;
+  height: 28px;
+  background: radial-gradient(ellipse, var(--kw-lilac) 0%, transparent 70%);
+  filter: blur(6px);
+  opacity: .8;
+}
+
+/* ─── MIRROR ─── */
+.kw-mirror {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px; height: 400px;
+  z-index: 2;
+}
+.kw-mirror-frame {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.7) 0%, transparent 28%),
+    linear-gradient(135deg, var(--kw-rose) 0%, var(--kw-rose-deep) 55%, var(--kw-rose-dark) 100%);
+  box-shadow:
+    inset 0 8px 0 rgba(255,255,255,.55),
+    inset 0 -10px 0 rgba(180,40,80,.4),
+    inset 12px 0 30px rgba(255,255,255,.18),
+    inset -12px -6px 24px rgba(120,20,60,.3),
+    0 18px 40px rgba(255,92,138,.4),
+    0 6px 14px rgba(157,78,221,.25);
+}
+.kw-mirror-frame::before {
+  /* outer rim highlight (lipgloss shine) */
+  content: '';
+  position: absolute;
+  top: 8%; left: 14%;
+  width: 30%; height: 18%;
+  background: rgba(255,255,255,.55);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.kw-mirror-inside {
+  position: absolute;
+  inset: 26px 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 22%, #FFFFFF 0%, var(--kw-bg2) 35%, var(--kw-lilac) 100%);
+  overflow: hidden;
+  box-shadow:
+    inset 0 -6px 20px rgba(157,78,221,.18),
+    inset 0 4px 10px rgba(255,255,255,.6);
+}
+.kw-mirror-slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 30px 24px;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.kw-mirror-slide.active { opacity: 1; }
+.kw-mirror-emoji {
+  font-size: 72px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.15));
+}
+.kw-mirror-game-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px; letter-spacing: 2px;
+  color: var(--kw-rose-deep);
+  text-shadow: 0 2px 0 rgba(255,255,255,.8);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.kw-mirror-game-meta {
+  font-family: 'OpenDyslexic', system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--kw-ink);
+  opacity: .75;
+}
+
+.kw-mirror-deco {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(255,92,138,.4));
+}
+.kw-mirror-deco svg { width: 100%; height: 100%; display: block; }
+.kw-mirror-deco.s1 { top: 8%; right: 0%; width: 30px; height: 30px; animation: kw-twinkle 2.2s ease-in-out infinite; }
+.kw-mirror-deco.s2 { bottom: 12%; left: -4%; width: 24px; height: 24px; animation: kw-twinkle 2.6s ease-in-out infinite .5s; }
+.kw-mirror-deco.s3 { top: 42%; right: -6%; width: 18px; height: 18px; animation: kw-twinkle 3.1s ease-in-out infinite 1s; }
+.kw-mirror-deco.h1 { top: 16%; left: 4%; width: 26px; height: 26px; }
+
+/* ─── SPARKY ─── */
+.kw-sparky-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 380px; height: 280px;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+}
+.kw-sparky {
+  width: 100%; height: auto;
+  filter: drop-shadow(0 16px 22px rgba(157,78,221,.4));
+  animation: kw-breath 3.5s ease-in-out infinite;
+}
+
+/* ─── NOKIA PHONE ─── */
+.kw-nokia {
+  position: absolute;
+  bottom: 40px;
+  left: 12%;
+  width: 170px; height: 260px;
+  background: none; border: none; padding: 0;
+  cursor: pointer;
+  transform: rotate(-8deg);
+  transition: transform .25s ease, filter .25s ease;
+  z-index: 4;
+  filter: drop-shadow(0 14px 18px rgba(157,78,221,.3));
+}
+.kw-nokia:hover, .kw-nokia:focus-visible {
+  transform: rotate(-4deg) translateY(-8px);
+  filter: drop-shadow(0 20px 24px rgba(255,92,138,.4));
+}
+.kw-nokia:focus-visible {
+  outline: 3px solid var(--kw-rose-deep);
+  outline-offset: 8px;
+  border-radius: 30px;
+}
+.kw-nokia svg { width: 100%; height: 100%; display: block; }
+.kw-nokia-screen {
+  position: absolute;
+  top: 21%; left: 17%;
+  width: 66%; height: 22%;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 4px 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #143A1F;
+  text-shadow: 0 0 2px rgba(20,100,40,.4);
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+  pointer-events: none;
+  text-align: left;
+}
+.kw-nokia-line1 { margin-bottom: 4px; opacity: .85; }
+.kw-nokia-line2 { font-size: 9px; }
+
+/* ─── GAME BOY ─── */
+.kw-gameboy {
+  position: absolute;
+  bottom: 40px;
+  right: 12%;
+  width: 160px; height: 230px;
+  background: none; border: none; padding: 0;
+  cursor: pointer;
+  transform: rotate(6deg);
+  transition: transform .25s ease, filter .25s ease;
+  z-index: 4;
+  filter: drop-shadow(0 14px 18px rgba(157,78,221,.3));
+}
+.kw-gameboy:hover, .kw-gameboy:focus-visible {
+  transform: rotate(2deg) translateY(-8px);
+  filter: drop-shadow(0 20px 24px rgba(157,78,221,.45));
+}
+.kw-gameboy:focus-visible {
+  outline: 3px solid var(--kw-rose-deep);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+.kw-gameboy svg { width: 100%; height: 100%; display: block; }
+
+/* ─── PALETTE (3-button nav) ─── */
+.kw-palette {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px; height: 110px;
+  z-index: 6;
+}
+.kw-palette-base {
+  position: absolute; inset: 0;
+}
+.kw-palette-base svg { width: 100%; height: 100%; display: block;
+  filter: drop-shadow(0 6px 10px rgba(255,92,138,.3));
+}
+.kw-palette-btns {
+  position: absolute;
+  top: 22%; left: 8%;
+  width: 84%; height: 56%;
+  display: flex; gap: 8px;
+  align-items: center; justify-content: space-between;
+}
+.kw-pan {
+  flex: 1; height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--kw-pink) 40%, var(--kw-rose-deep) 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255,255,255,.6),
+    inset 0 -3px 0 rgba(180,40,80,.3),
+    0 3px 6px rgba(255,92,138,.25);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px; letter-spacing: 1px;
+  color: var(--kw-charcoal);
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s ease;
+}
+.kw-pan:hover, .kw-pan:focus-visible {
+  transform: translateY(-3px) scale(1.05);
+}
+.kw-pan:focus-visible {
+  outline: 3px solid var(--kw-rose-deep);
+  outline-offset: 4px;
+}
+.kw-pan.purple {
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #D4B0F0 40%, var(--kw-purple) 100%);
+  color: #FFFFFF;
+}
+.kw-pan.mint {
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--kw-mint) 40%, #6FBF8A 100%);
+}
+
+/* ─── MILK CARTON ─── */
+.kw-milk {
+  position: absolute;
+  top: 10px;
+  left: 8%;
+  width: 110px; height: 160px;
+  background: none; border: none; padding: 0;
+  cursor: pointer;
+  transform: rotate(-5deg);
+  transition: transform .25s ease;
+  z-index: 4;
+  filter: drop-shadow(0 10px 14px rgba(157,78,221,.25));
+}
+.kw-milk:hover, .kw-milk:focus-visible {
+  transform: rotate(-2deg) translateY(-4px);
+}
+.kw-milk:focus-visible {
+  outline: 3px solid var(--kw-rose-deep);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+.kw-milk svg { width: 100%; height: 100%; display: block; }
+
+/* ─── SCATTERED SPARKLES & HEARTS ─── */
+.kw-sparkle-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.kw-sparkle {
+  position: absolute;
+  animation: kw-drift 5s ease-in-out infinite;
+}
+.kw-sparkle svg { width: 100%; height: 100%; display: block; }
+.kw-sparkle.s1 { top: 8%; left: 6%; width: 26px; height: 26px; animation-delay: 0s; }
+.kw-sparkle.s2 { top: 14%; right: 8%; width: 22px; height: 22px; animation-delay: .6s; }
+.kw-sparkle.s3 { top: 32%; left: 2%; width: 18px; height: 18px; animation-delay: 1.2s; }
+.kw-sparkle.s4 { top: 38%; right: 4%; width: 30px; height: 30px; animation-delay: 1.8s; }
+.kw-sparkle.s5 { bottom: 30%; left: 32%; width: 16px; height: 16px; animation-delay: 2.4s; }
+.kw-sparkle.s6 { bottom: 22%; right: 28%; width: 20px; height: 20px; animation-delay: 3s; }
+.kw-sparkle.s7 { top: 56%; left: 24%; width: 14px; height: 14px; animation-delay: 3.6s; }
+.kw-sparkle.s8 { top: 64%; right: 22%; width: 22px; height: 22px; animation-delay: 4.2s; }
+.kw-sparkle.h1 { top: 24%; left: 34%; width: 20px; height: 20px; }
+.kw-sparkle.h2 { top: 48%; right: 36%; width: 16px; height: 16px; animation-delay: 1.5s; }
+.kw-sparkle.b1 { top: 18%; left: 44%; width: 24px; height: 24px; animation-delay: 2.1s; }
+
+/* ─── BRIDGE STRIP ─── */
+.kawaii-bridge {
+  position: relative;
+  z-index: 4;
+  height: 22vh;
+  min-height: 140px;
+  background: linear-gradient(to bottom,
+    var(--kw-bg) 0%,
+    var(--kw-pink) 18%,
+    var(--kw-rose-deep) 35%,
+    #6C4A8C 60%,
+    var(--bg2) 85%,
+    var(--bg) 100%);
+  overflow: hidden;
+}
+.kawaii-bridge .br-sparkle {
+  position: absolute;
+  top: -20px;
+  animation: kw-fall 8s linear infinite;
+}
+.kawaii-bridge .br-sparkle svg { width: 100%; height: 100%; }
+.br-sparkle.b1 { left:  8%; width: 22px; height: 22px; animation-delay: 0s;   }
+.br-sparkle.b2 { left: 22%; width: 16px; height: 16px; animation-delay: 1.3s; }
+.br-sparkle.b3 { left: 38%; width: 26px; height: 26px; animation-delay: 2.6s; }
+.br-sparkle.b4 { left: 52%; width: 18px; height: 18px; animation-delay: 3.9s; }
+.br-sparkle.b5 { left: 68%; width: 24px; height: 24px; animation-delay: 5.2s; }
+.br-sparkle.b6 { left: 82%; width: 20px; height: 20px; animation-delay: 6.5s; }
+.br-sparkle.b7 { left: 92%; width: 16px; height: 16px; animation-delay: 7.4s; }
+
+/* ─── KAWAII TOUCHES ON GAME CARDS ─── */
+.gcard::before {
+  /* lipgloss diagonal shine */
+  content: '';
+  position: absolute;
+  top: -20%; left: -30%;
+  width: 70%; height: 60%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
+  transform: rotate(-15deg);
+  pointer-events: none;
+  z-index: 4;
+  opacity: .8;
+}
+.gcard .gc-sticker {
+  position: absolute;
+  top: 14px; right: 38px; /* clear of the chipped corner */
+  z-index: 5;
+  width: 22px; height: 22px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255,184,217,.7));
+}
+.gcard .gc-sticker svg { width: 100%; height: 100%; display: block; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes kw-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes kw-breath {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.015); }
+}
+@keyframes kw-twinkle {
+  0%, 100% { opacity: .7; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 1;  transform: scale(1.25) rotate(15deg); }
+}
+@keyframes kw-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes kw-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: .75; }
+  50%      { transform: translateY(-12px) rotate(8deg); opacity: 1; }
+}
+@keyframes kw-fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: .8; }
+  100% { transform: translateY(28vh) rotate(180deg); opacity: 0; }
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  .kw-sparky,
+  .kw-mirror-deco,
+  .kw-sparkle,
+  .kawaii-bridge .br-sparkle,
+  .kw-title .sparkle,
+  .kw-tag, .kw-title, .kw-sub { animation: none !important; }
+  .kw-mirror-slide { transition: none; }
+}
+
+/* ─── MOBILE / RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero--kawaii { padding: 120px 16px 40px; }
+  .kw-scene { height: 760px; max-width: 480px; }
+  .kw-mirror { top: 60px; width: 240px; height: 300px; }
+  .kw-sparky-wrap { width: 160px; height: 180px; bottom: 320px; }
+  .kw-nokia { width: 130px; height: 200px; bottom: 130px; left: 4%; }
+  .kw-gameboy { width: 130px; height: 180px; bottom: 130px; right: 4%; }
+  .kw-palette { width: 180px; height: 90px; bottom: 8px; right: 50%; transform: translateX(50%); }
+  .kw-milk { display: none; } /* hide on mobile to keep scene clean */
+  .kw-sparkle.s5, .kw-sparkle.s6, .kw-sparkle.s7, .kw-sparkle.s8 { display: none; }
+}
+@media (max-width: 480px) {
+  .kw-scene { height: 700px; }
+  .kw-mirror { width: 200px; height: 260px; top: 40px; }
+  .kw-sparky-wrap { width: 140px; height: 160px; bottom: 280px; }
+  .kw-nokia { width: 110px; height: 170px; bottom: 110px; }
+  .kw-gameboy { width: 110px; height: 160px; bottom: 110px; }
+  .kw-palette { width: 160px; height: 80px; }
+}
 </style>
 </head>
 <body>
+
+<!-- ════════════════════════════════════════════════════════════════════════════
+     KAWAII SVG SYMBOL LIBRARY — hidden, referenced via <use href="#id">
+     Inline shapes for the vanity hero: Nokia phone, Game Boy, palette,
+     milk carton, sparkles, hearts, bows.
+     ════════════════════════════════════════════════════════════════════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- NOKIA PHONE — Y2K pink with kitty charm + green screen -->
+    <symbol id="kw-svg-nokia" viewBox="0 0 180 280">
+      <!-- charm strap -->
+      <path d="M155,12 Q172,16 170,32" stroke="#C73E6E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- charm kitty -->
+      <circle cx="172" cy="40" r="9" fill="#FFE4F4"/>
+      <path d="M165,32 L168,36 M179,32 L176,36" stroke="#C73E6E" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="169" cy="40" r="1.2" fill="#3A1F4B"/>
+      <circle cx="175" cy="40" r="1.2" fill="#3A1F4B"/>
+      <path d="M170,43 Q172,44 174,43" stroke="#C73E6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
+      <!-- phone body -->
+      <rect x="14" y="20" width="140" height="250" rx="28" fill="#FF6FA8"/>
+      <rect x="14" y="20" width="140" height="250" rx="28" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <!-- glossy top highlight -->
+      <path d="M28,30 Q40,28 84,28" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- speaker -->
+      <rect x="64" y="34" width="40" height="4" rx="2" fill="#C73E6E"/>
+      <!-- screen -->
+      <rect x="26" y="48" width="116" height="70" rx="6" fill="#B6E8C9"/>
+      <rect x="26" y="48" width="116" height="70" rx="6" fill="none" stroke="#3A6E4A" stroke-width="2"/>
+      <!-- screen inner shine -->
+      <rect x="30" y="52" width="60" height="6" fill="rgba(255,255,255,.4)"/>
+      <!-- d-pad area -->
+      <circle cx="84" cy="142" r="20" fill="#FFE4C8"/>
+      <circle cx="84" cy="142" r="20" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <path d="M84,132 L84,138 M84,146 L84,152 M74,142 L80,142 M88,142 L94,142" stroke="#C73E6E" stroke-width="2" stroke-linecap="round"/>
+      <!-- keypad -->
+      <g fill="#FFE4C8" stroke="#C73E6E" stroke-width="1.5">
+        <rect x="28" y="174" width="34" height="20" rx="10"/>
+        <rect x="67" y="174" width="34" height="20" rx="10"/>
+        <rect x="106" y="174" width="34" height="20" rx="10"/>
+        <rect x="28" y="200" width="34" height="20" rx="10"/>
+        <rect x="67" y="200" width="34" height="20" rx="10"/>
+        <rect x="106" y="200" width="34" height="20" rx="10"/>
+        <rect x="28" y="226" width="34" height="20" rx="10"/>
+        <rect x="67" y="226" width="34" height="20" rx="10"/>
+        <rect x="106" y="226" width="34" height="20" rx="10"/>
+      </g>
+      <g fill="#3A1F4B" font-family="monospace" font-size="9" text-anchor="middle">
+        <text x="45" y="188">1</text><text x="84" y="188">2</text><text x="123" y="188">3</text>
+        <text x="45" y="214">4</text><text x="84" y="214">5</text><text x="123" y="214">6</text>
+        <text x="45" y="240">7</text><text x="84" y="240">8</text><text x="123" y="240">9</text>
+      </g>
+    </symbol>
+
+    <!-- GAME BOY — sparkly purple with mint screen -->
+    <symbol id="kw-svg-gameboy" viewBox="0 0 170 240">
+      <!-- body -->
+      <rect x="10" y="10" width="150" height="220" rx="18" fill="#B594E0"/>
+      <rect x="10" y="10" width="150" height="220" rx="18" fill="none" stroke="#7A3FB8" stroke-width="2.5"/>
+      <!-- glossy top highlight -->
+      <path d="M24,22 Q44,18 92,18" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- screen frame -->
+      <rect x="22" y="30" width="126" height="100" rx="6" fill="#7A3FB8"/>
+      <!-- screen -->
+      <rect x="32" y="40" width="106" height="78" rx="3" fill="#B6E8C9"/>
+      <rect x="32" y="40" width="106" height="78" rx="3" fill="none" stroke="#3A6E4A" stroke-width="1.5"/>
+      <!-- screen shine -->
+      <path d="M36,44 Q60,42 90,42" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- pixel character in screen (kawaii face) -->
+      <g transform="translate(72,68)">
+        <rect x="0" y="0" width="26" height="26" fill="#FF8FB1"/>
+        <rect x="6" y="8" width="3" height="3" fill="#3A1F4B"/>
+        <rect x="17" y="8" width="3" height="3" fill="#3A1F4B"/>
+        <rect x="9" y="16" width="8" height="2" fill="#3A1F4B"/>
+      </g>
+      <!-- LS label -->
+      <text x="85" y="148" fill="#7A3FB8" font-family="monospace" font-size="7" text-anchor="middle" letter-spacing="1.5">LOVESPARK</text>
+      <!-- D-pad -->
+      <g fill="#3A1F4B">
+        <rect x="22" y="160" width="34" height="12" rx="2"/>
+        <rect x="33" y="149" width="12" height="34" rx="2"/>
+      </g>
+      <!-- A/B buttons -->
+      <circle cx="120" cy="170" r="11" fill="#FF5C8A"/>
+      <circle cx="120" cy="170" r="11" fill="none" stroke="#C73E6E" stroke-width="1.5"/>
+      <text x="120" y="174" fill="#FFF" font-family="monospace" font-size="9" text-anchor="middle" font-weight="bold">A</text>
+      <circle cx="142" cy="186" r="11" fill="#FF5C8A"/>
+      <circle cx="142" cy="186" r="11" fill="none" stroke="#C73E6E" stroke-width="1.5"/>
+      <text x="142" y="190" fill="#FFF" font-family="monospace" font-size="9" text-anchor="middle" font-weight="bold">B</text>
+      <!-- start / select pills -->
+      <rect x="58" y="206" width="22" height="6" rx="3" fill="#7A3FB8"/>
+      <rect x="88" y="206" width="22" height="6" rx="3" fill="#7A3FB8"/>
+      <!-- speaker dots -->
+      <g fill="#7A3FB8">
+        <circle cx="40" cy="216" r="1.4"/><circle cx="46" cy="216" r="1.4"/><circle cx="52" cy="216" r="1.4"/>
+        <circle cx="118" cy="216" r="1.4"/><circle cx="124" cy="216" r="1.4"/><circle cx="130" cy="216" r="1.4"/>
+      </g>
+      <!-- glitter dots (sparkly purple) -->
+      <g fill="rgba(255,255,255,.6)">
+        <circle cx="28" cy="50" r="1"/><circle cx="148" cy="80" r="1.2"/>
+        <circle cx="32" cy="200" r="1"/><circle cx="148" cy="40" r="1"/>
+        <circle cx="22" cy="110" r="1.2"/><circle cx="148" cy="220" r="1"/>
+      </g>
+    </symbol>
+
+    <!-- HEART-SHAPED MAKEUP PALETTE base (open) -->
+    <symbol id="kw-svg-palette" viewBox="0 0 220 110">
+      <!-- heart outline as palette container -->
+      <path d="M110,98 C90,82 22,60 22,32 C22,16 36,6 52,6 C68,6 80,16 86,28 C92,16 104,6 120,6 L168,6 C184,6 198,16 198,32 C198,60 130,82 110,98 Z"
+            fill="#FFB8D9" stroke="#C73E6E" stroke-width="2.5"/>
+      <!-- inner palette tray -->
+      <path d="M110,90 C92,78 32,58 32,34 C32,22 42,14 54,14 C66,14 76,22 82,32 C88,22 100,14 112,14 L166,14 C178,14 188,22 188,34 C188,58 128,78 110,90 Z"
+            fill="#FFF4E6"/>
+      <!-- glossy highlight -->
+      <path d="M44,18 Q56,12 70,14" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- mirror inside on right (decorative) -->
+      <ellipse cx="160" cy="38" rx="14" ry="10" fill="rgba(255,255,255,.7)" stroke="#C73E6E" stroke-width="1"/>
+    </symbol>
+
+    <!-- MILK CARTON with kitty (per image 3) -->
+    <symbol id="kw-svg-milk" viewBox="0 0 110 160">
+      <!-- carton top triangle -->
+      <path d="M14,22 L96,22 L96,40 L14,40 Z" fill="#FFD6E8"/>
+      <path d="M14,22 L55,8 L96,22 L55,30 Z" fill="#FFC0DA"/>
+      <!-- carton body -->
+      <rect x="14" y="40" width="82" height="108" fill="#FFE4F4"/>
+      <rect x="14" y="40" width="82" height="108" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <!-- glossy highlight -->
+      <rect x="22" y="46" width="6" height="90" fill="rgba(255,255,255,.5)"/>
+      <!-- "milk" label -->
+      <text x="55" y="62" fill="#9D4EDD" font-family="'Bebas Neue', sans-serif" font-size="14" text-anchor="middle" letter-spacing="2">milk</text>
+      <!-- kitty face -->
+      <g transform="translate(55,98)">
+        <!-- head -->
+        <circle cx="0" cy="0" r="18" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#C73E6E" stroke-width="1.5"/>
+        <!-- ears -->
+        <path d="M-14,-12 L-10,-22 L-4,-14 Z" fill="#FFFFFF" stroke="#C73E6E" stroke-width="1.5"/>
+        <path d="M14,-12 L10,-22 L4,-14 Z" fill="#FFFFFF" stroke="#C73E6E" stroke-width="1.5"/>
+        <!-- ear pink -->
+        <path d="M-11,-15 L-9,-20 L-7,-15 Z" fill="#FF8FB1"/>
+        <path d="M11,-15 L9,-20 L7,-15 Z" fill="#FF8FB1"/>
+        <!-- eyes -->
+        <circle cx="-6" cy="-2" r="1.6" fill="#3A1F4B"/>
+        <circle cx="6" cy="-2" r="1.6" fill="#3A1F4B"/>
+        <!-- nose + mouth -->
+        <path d="M-1,4 L1,4 L0,5 Z" fill="#FF5C8A"/>
+        <path d="M0,5 Q-3,8 -5,6 M0,5 Q3,8 5,6" stroke="#3A1F4B" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <!-- cheeks -->
+        <circle cx="-10" cy="3" r="2" fill="#FFC0DA" opacity=".7"/>
+        <circle cx="10" cy="3" r="2" fill="#FFC0DA" opacity=".7"/>
+        <!-- whiskers -->
+        <path d="M-10,2 L-16,1 M-10,4 L-16,5 M10,2 L16,1 M10,4 L16,5" stroke="#3A1F4B" stroke-width=".6" stroke-linecap="round"/>
+      </g>
+      <!-- FRESH label badge -->
+      <g transform="translate(76,134) rotate(-12)">
+        <rect x="-18" y="-7" width="36" height="14" rx="4" fill="#FF5C8A"/>
+        <text x="0" y="3" fill="#FFF4E6" font-family="monospace" font-size="7" text-anchor="middle" font-weight="bold">FRESH</text>
+      </g>
+    </symbol>
+
+    <!-- SPARKLE — 4-point kawaii star -->
+    <symbol id="kw-svg-sparkle" viewBox="0 0 24 24">
+      <path d="M12,1 L13.8,9.2 L22,11 L13.8,12.8 L12,21 L10.2,12.8 L2,11 L10.2,9.2 Z"
+            fill="#FF8FB1" stroke="#FFF4E6" stroke-width=".8"/>
+      <circle cx="12" cy="11" r="1.4" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- SPARKLE WHITE — for bridge falling -->
+    <symbol id="kw-svg-sparkle-w" viewBox="0 0 24 24">
+      <path d="M12,1 L13.6,9.4 L22,11 L13.6,12.6 L12,21 L10.4,12.6 L2,11 L10.4,9.4 Z"
+            fill="#FFE4F4" stroke="#FFFFFF" stroke-width=".6"/>
+      <circle cx="12" cy="11" r="1.2" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- HEART — kawaii -->
+    <symbol id="kw-svg-heart" viewBox="0 0 24 24">
+      <path d="M12,21 C7,17 2,13 2,8 C2,5 4.5,3 7,3 C9,3 11,4 12,6 C13,4 15,3 17,3 C19.5,3 22,5 22,8 C22,13 17,17 12,21 Z"
+            fill="#FF5C8A" stroke="#C73E6E" stroke-width="1"/>
+      <ellipse cx="8" cy="7" rx="2" ry="1.5" fill="rgba(255,255,255,.7)"/>
+    </symbol>
+
+    <!-- BOW — kawaii -->
+    <symbol id="kw-svg-bow" viewBox="0 0 24 24">
+      <path d="M4,8 Q2,12 4,16 L11,12 Z" fill="#FF5C8A" stroke="#C73E6E" stroke-width=".8"/>
+      <path d="M20,8 Q22,12 20,16 L13,12 Z" fill="#FF5C8A" stroke="#C73E6E" stroke-width=".8"/>
+      <rect x="10" y="9" width="4" height="6" rx="1" fill="#C73E6E"/>
+      <circle cx="6" cy="11" r=".8" fill="rgba(255,255,255,.7)"/>
+      <circle cx="18" cy="11" r=".8" fill="rgba(255,255,255,.7)"/>
+    </symbol>
+
+    <!-- SPARKY SILHOUETTE — for card watermarks -->
+    <symbol id="kw-svg-sparky-mini" viewBox="0 0 24 24">
+      <path d="M12,3 C8,3 5,5 4,9 L2,8 L3,12 L2,16 L4,15 C5,19 8,21 12,21 C16,21 19,19 20,15 L22,16 L21,12 L22,8 L20,9 C19,5 16,3 12,3 Z"
+            fill="#FF8FB1"/>
+      <circle cx="9" cy="11" r="1" fill="#3A1F4B"/>
+      <circle cx="15" cy="11" r="1" fill="#3A1F4B"/>
+    </symbol>
+  </defs>
+</svg>
 
 <div id="cur"></div>
 <div id="cur2"></div>
@@ -576,41 +1255,118 @@ footer {
   <a href="https://lovespark.love" class="nav-pill">lovespark.love →</a>
 </nav>
 
-<section class="hero">
-  <!-- JUPITER — top left -->
-  <div class="orb planet-jupiter" style="width:100px;height:100px;top:14%;left:7%;--t:5.5s;">
-    <div class="planet-surface"></div>
+<!-- ════════════════════════════════════════════════════════════════════════════
+     KAWAII HERO — Sparky's Vanity
+     Replaces the previous dark vaporwave hero. Combines reference images:
+     Nokia "NEW MESSAGE" screen, mirror with lipgloss reflection, kawaii desk
+     with milk carton + Game Boy + makeup palette + sparkles.
+     ════════════════════════════════════════════════════════════════════════════ -->
+<section class="hero--kawaii" aria-label="LoveSpark Games kawaii arcade hero">
+
+  <!-- Floating sparkles + hearts overlay -->
+  <div class="kw-sparkle-field" aria-hidden="true">
+    <span class="kw-sparkle s1"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s2"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s3"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s4"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s5"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s6"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s7"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle s8"><svg><use href="#kw-svg-sparkle"/></svg></span>
+    <span class="kw-sparkle h1"><svg><use href="#kw-svg-heart"/></svg></span>
+    <span class="kw-sparkle h2"><svg><use href="#kw-svg-heart"/></svg></span>
+    <span class="kw-sparkle b1"><svg><use href="#kw-svg-bow"/></svg></span>
   </div>
 
-  <!-- VENUS — top right -->
-  <div class="orb planet-venus" style="width:65px;height:65px;top:18%;right:10%;--t:7s;">
-    <div class="planet-surface"></div>
+  <!-- Title -->
+  <div class="kw-titlebar">
+    <span class="kw-tag">✦ LOVESPARK GAMES ✦</span>
+    <h1 class="kw-title">kawaii arcade<span class="sparkle">✦</span></h1>
+    <p class="kw-sub">free browser games · built with love · no ads, no tracking, no paywalls</p>
   </div>
 
-  <!-- SATURN — bottom right (hero planet) -->
-  <div class="planet-saturn-wrap" style="bottom:22%;right:5%;--t:6s;">
-    <div class="planet-saturn">
-      <div class="planet-surface"></div>
+  <!-- Vanity scene -->
+  <div class="kw-scene">
+
+    <!-- Desk surface -->
+    <div class="kw-desk" aria-hidden="true"></div>
+
+    <!-- Milk carton (top-left) — links to extensions -->
+    <a href="#extensions" class="kw-milk" aria-label="Browse fresh new games & extensions">
+      <svg viewBox="0 0 110 160"><use href="#kw-svg-milk"/></svg>
+    </a>
+
+    <!-- Nokia phone (left of Sparky) — pixel-types featured game name -->
+    <a href="#games" class="kw-nokia" aria-label="Open featured game">
+      <svg viewBox="0 0 180 280"><use href="#kw-svg-nokia"/></svg>
+      <div class="kw-nokia-screen" aria-hidden="true">
+        <div class="kw-nokia-line1">NEW GAME ►</div>
+        <div class="kw-nokia-line2" id="kw-nokia-game">LOADING...</div>
+      </div>
+    </a>
+
+    <!-- Mirror with rotating game reflection -->
+    <div class="kw-mirror" role="region" aria-live="polite" aria-label="Featured game preview">
+      <div class="kw-mirror-frame" aria-hidden="true"></div>
+      <div class="kw-mirror-inside">
+        <div class="kw-mirror-slide active" data-game="flappy-waifu">
+          <div class="kw-mirror-emoji">🌸</div>
+          <div class="kw-mirror-game-name">Flappy Waifu</div>
+          <div class="kw-mirror-game-meta">arcade · LIVE</div>
+        </div>
+        <div class="kw-mirror-slide" data-game="dreamy-garden">
+          <div class="kw-mirror-emoji">🍄</div>
+          <div class="kw-mirror-game-name">Dreamy Garden</div>
+          <div class="kw-mirror-game-meta">chill · LIVE</div>
+        </div>
+        <div class="kw-mirror-slide" data-game="coming-soon">
+          <div class="kw-mirror-emoji">✨</div>
+          <div class="kw-mirror-game-name">More Soon</div>
+          <div class="kw-mirror-game-meta">extension · COMING</div>
+        </div>
+      </div>
+      <span class="kw-mirror-deco s1" aria-hidden="true"><svg><use href="#kw-svg-sparkle"/></svg></span>
+      <span class="kw-mirror-deco s2" aria-hidden="true"><svg><use href="#kw-svg-sparkle"/></svg></span>
+      <span class="kw-mirror-deco s3" aria-hidden="true"><svg><use href="#kw-svg-sparkle"/></svg></span>
+      <span class="kw-mirror-deco h1" aria-hidden="true"><svg><use href="#kw-svg-heart"/></svg></span>
     </div>
-    <div class="saturn-ring"></div>
-  </div>
 
-  <!-- NEPTUNE — bottom left -->
-  <div class="orb planet-neptune" style="width:55px;height:55px;bottom:28%;left:8%;--t:8s;">
-    <div class="planet-surface"></div>
-  </div>
+    <!-- Sparky character (in front of mirror) -->
+    <div class="kw-sparky-wrap">
+      <img class="kw-sparky" src="assets/sparky_v4.png"
+           alt="Sparky the LoveSpark wolf sitting at her kawaii arcade vanity">
+    </div>
 
-  <p class="hero-tag">✦ LOVESPARK GAMES ✦</p>
-  <h1 class="hero-title">
-    <span class="outline">KAWAII</span>
-    <span class="filled">ARCADE✦</span>
-  </h1>
-  <p class="hero-sub">free browser games · chrome extensions · built with love · no ads</p>
-  <div class="hero-btns">
-    <a href="#games" class="btn-a">▶ PLAY FREE</a>
-    <a href="https://lovespark.love" class="btn-b">← BACK TO SUITE</a>
+    <!-- Game Boy (right of Sparky) -->
+    <a href="#games" class="kw-gameboy" aria-label="Play arcade games">
+      <svg viewBox="0 0 170 240"><use href="#kw-svg-gameboy"/></svg>
+    </a>
+
+    <!-- Heart palette (3-button nav) -->
+    <div class="kw-palette">
+      <div class="kw-palette-base" aria-hidden="true">
+        <svg viewBox="0 0 220 110"><use href="#kw-svg-palette"/></svg>
+      </div>
+      <div class="kw-palette-btns" role="group" aria-label="Quick navigation">
+        <a class="kw-pan" href="#games">PLAY</a>
+        <a class="kw-pan purple" href="#extensions">EXTS</a>
+        <a class="kw-pan mint" href="https://lovespark.love">SUITE</a>
+      </div>
+    </div>
+
   </div>
 </section>
+
+<!-- ──── Bridge: light kawaii → dark vaporwave ──── -->
+<div class="kawaii-bridge" aria-hidden="true">
+  <span class="br-sparkle b1"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b2"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b3"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b4"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b5"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b6"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+  <span class="br-sparkle b7"><svg><use href="#kw-svg-sparkle-w"/></svg></span>
+</div>
 
 <div class="mq-wrap">
   <div class="mq-track">
@@ -780,6 +1536,92 @@ const pe = document.getElementById('particles');
   p.style.cssText = `--pl:${3+Math.random()*94}%;--ps:${9+Math.random()*14}px;--pd:${9+Math.random()*11}s;--pdelay:${Math.random()*9}s;`;
   pe.appendChild(p);
 });
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KAWAII HERO — mirror carousel + Nokia screen typewriter
+   ══════════════════════════════════════════════════════════════════════════ */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function makeUseSVG(symbolId, viewBox) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  if (viewBox) svg.setAttribute('viewBox', viewBox);
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', '#' + symbolId);
+  svg.appendChild(use);
+  return svg;
+}
+
+(function kawaiiHero() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides = [...document.querySelectorAll('.kw-mirror-slide')];
+  const games = slides.map(s => s.querySelector('.kw-mirror-game-name').textContent);
+  const nokiaTarget = document.getElementById('kw-nokia-game');
+  if (!slides.length || !nokiaTarget) return;
+
+  let idx = 0;
+
+  function typeInto(el, text) {
+    if (reduced) { el.textContent = text; return; }
+    el.textContent = '';
+    let i = 0;
+    const tick = () => {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i++);
+        setTimeout(tick, 70);
+      }
+    };
+    tick();
+  }
+
+  function showSlide(n) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === n));
+    typeInto(nokiaTarget, games[n].toUpperCase());
+  }
+
+  showSlide(0);
+  if (!reduced) {
+    setInterval(() => { idx = (idx + 1) % slides.length; showSlide(idx); }, 4200);
+  }
+
+  /* Hide the dark custom-cursor when the user is inside the kawaii hero,
+     so the native pointer (for accessibility + visual coherence) returns. */
+  const heroEl = document.querySelector('.hero--kawaii');
+  if (heroEl) {
+    heroEl.addEventListener('mouseenter', () => {
+      cur.style.opacity = '0'; cur2.style.opacity = '0';
+      document.body.style.cursor = 'auto';
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      cur.style.opacity = '1'; cur2.style.opacity = '1';
+      document.body.style.cursor = 'none';
+    });
+  }
+})();
+
+/* Card stickers — add a kawaii sparkle/heart sticker to each existing game card */
+(function addCardStickers() {
+  const stickerIds = ['kw-svg-sparkle', 'kw-svg-heart', 'kw-svg-sparkle'];
+  document.querySelectorAll('.gcard').forEach((card, i) => {
+    if (card.querySelector('.gc-sticker')) return;
+    const s = document.createElement('span');
+    s.className = 'gc-sticker';
+    s.setAttribute('aria-hidden', 'true');
+    s.appendChild(makeUseSVG(stickerIds[i % stickerIds.length], '0 0 24 24'));
+    card.appendChild(s);
+  });
+  /* Featured card watermark — small Sparky head silhouette */
+  const feat = document.querySelector('.card-feat .gcard-thumb');
+  if (feat && !feat.querySelector('.gc-sparky-wm')) {
+    const wm = document.createElement('span');
+    wm.className = 'gc-sparky-wm';
+    wm.setAttribute('aria-hidden', 'true');
+    wm.style.cssText = 'position:absolute;right:18px;bottom:18px;width:38px;height:38px;opacity:.18;z-index:2;pointer-events:none;';
+    const svg = makeUseSVG('kw-svg-sparky-mini', '0 0 24 24');
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('height', '100%');
+    wm.appendChild(svg);
+    feat.appendChild(wm);
+  }
+})();
 </script>
 </body>
 </html>
