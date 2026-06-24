@@ -667,70 +667,42 @@ footer {
   width: 320px; height: 400px;
   z-index: 2;
 }
-.kw-mirror-frame {
-  position: absolute; inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.7) 0%, transparent 28%),
-    linear-gradient(135deg, var(--kw-rose) 0%, var(--kw-rose-deep) 55%, var(--kw-rose-dark) 100%);
-  box-shadow:
-    inset 0 8px 0 rgba(255,255,255,.55),
-    inset 0 -10px 0 rgba(180,40,80,.4),
-    inset 12px 0 30px rgba(255,255,255,.18),
-    inset -12px -6px 24px rgba(120,20,60,.3),
-    0 18px 40px rgba(255,92,138,.4),
-    0 6px 14px rgba(157,78,221,.25);
-}
-.kw-mirror-frame::before {
-  /* outer rim highlight (lipgloss shine) */
-  content: '';
-  position: absolute;
-  top: 8%; left: 14%;
-  width: 30%; height: 18%;
-  background: rgba(255,255,255,.55);
-  border-radius: 50%;
-  filter: blur(2px);
-}
+/* Pink oval frame retired — the waifu illustration ships with its own
+   decorative pink border baked in. Kept as .display:none rather than
+   removed so legacy markup still parses cleanly if anything references it. */
+.kw-mirror-frame { display: none; }
 .kw-mirror-inside {
   position: absolute;
-  inset: 26px 30px;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 28% 22%, #FFFFFF 0%, var(--kw-bg2) 35%, var(--kw-lilac) 100%);
+  inset: 0;
+  border-radius: 22px;
+  background: transparent;
   overflow: hidden;
   box-shadow:
-    inset 0 -6px 20px rgba(157,78,221,.18),
-    inset 0 4px 10px rgba(255,255,255,.6);
+    0 18px 40px rgba(255, 92, 138, .42),
+    0 6px 14px rgba(157, 78, 221, .28);
 }
+.kw-mirror-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;  /* favour her face */
+  border-radius: 22px;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+/* Game-name slides kept in DOM so the Nokia phone's typing rotation
+   still reads .kw-mirror-game-name textContent (see kawaiiHero()). */
 .kw-mirror-slide {
   position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center;
-  padding: 30px 24px;
-  opacity: 0;
-  transition: opacity .8s ease;
+  display: none;
 }
-.kw-mirror-slide.active { opacity: 1; }
-.kw-mirror-emoji {
-  font-size: 72px;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,.15));
-}
-.kw-mirror-game-name {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 30px; letter-spacing: 2px;
-  color: var(--kw-rose-deep);
-  text-shadow: 0 2px 0 rgba(255,255,255,.8);
-  line-height: 1;
-  margin-bottom: 6px;
-}
-.kw-mirror-game-meta {
-  font-family: 'OpenDyslexic', system-ui, sans-serif;
-  font-size: 11px;
-  color: var(--kw-ink);
-  opacity: .75;
-}
+.kw-mirror-emoji,
+.kw-mirror-game-name,
+.kw-mirror-game-meta { display: none; }
 
 .kw-mirror-deco {
   position: absolute;
@@ -1305,10 +1277,15 @@ footer {
       </div>
     </a>
 
-    <!-- Mirror with rotating game reflection -->
+    <!-- Waifu backdrop behind Sparky (replaces previous rotating game disc).
+         The .kw-mirror-slide nodes are kept (display:none) because the Nokia
+         phone's typing rotation reads game names from them. -->
     <div class="kw-mirror" role="region" aria-live="polite" aria-label="Featured game preview">
       <div class="kw-mirror-frame" aria-hidden="true"></div>
       <div class="kw-mirror-inside">
+        <img class="kw-mirror-img" src="assets/waifu.png"
+             alt="Cosmic Y2K kawaii waifu — Sparky's space-pop muse"
+             draggable="false">
         <div class="kw-mirror-slide active" data-game="flappy-waifu">
           <div class="kw-mirror-emoji">🌸</div>
           <div class="kw-mirror-game-name">Flappy Waifu</div>
