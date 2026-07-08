@@ -1,5 +1,40 @@
 # Bugs & Iterations
 
+## BUG-001 — 2026-07-08: Self-host Google Fonts, remove CDN dependency
+
+**Problem:** `index.html` loaded Press Start 2P, Bebas Neue, and DM Mono
+from `fonts.googleapis.com`/`fonts.gstatic.com` via a `<link>` tag, in
+violation of the suite's privacy-first, zero-external-request posture (every
+page view leaked visitor IP/UA to Google before the page could even render
+its own fonts). Flagged in the fleet P2 governance/font audit
+(meta_implementation.md, "self-host the 3 fonts via the existing
+`@font-face` pattern and remove the CDN link").
+**Root cause:** The hero was originally scaffolded with the standard Google
+Fonts CSS2 `<link>` snippet and never migrated to the local `@font-face`
+pattern already used elsewhere on the same page for OpenDyslexic (rule #12).
+**Fix:** Downloaded the exact weight/style/subset files the page actually
+uses (Press Start 2P 400, Bebas Neue 400, DM Mono 300/400 normal + 300
+italic, each in `latin` + `latin-ext` subsets) from `fonts.gstatic.com`
+once, checked them into `assets/fonts/` as `.woff2`, and replaced the CDN
+`<link>` with local `@font-face` rules following the same pattern already
+established in `lovespark-shared-lib/lovespark-fonts.css`. Verified via a
+local `python3 -m http.server` that every referenced font path 200s and
+grepped `index.html` to confirm zero remaining `fonts.googleapis`/
+`fonts.gstatic` references.
+**Files:** `index.html`, `assets/fonts/bebas-neue-400-latin.woff2`,
+`assets/fonts/bebas-neue-400-latin-ext.woff2`,
+`assets/fonts/dm-mono-300-italic-latin.woff2`,
+`assets/fonts/dm-mono-300-italic-latin-ext.woff2`,
+`assets/fonts/dm-mono-300-latin.woff2`,
+`assets/fonts/dm-mono-300-latin-ext.woff2`,
+`assets/fonts/dm-mono-400-latin.woff2`,
+`assets/fonts/dm-mono-400-latin-ext.woff2`,
+`assets/fonts/press-start-2p-400-latin.woff2`,
+`assets/fonts/press-start-2p-400-latin-ext.woff2`, `README.md` (new)
+**Commit:** (this one)
+
+---
+
 ## 2026-05-13: Sparky's Vanity kawaii hero (hybrid w/ dark grid)
 
 **Problem:** Arcade page was 100% dark vaporwave; user wanted a kawaii pastel aesthetic combining three reference images (Y2K Nokia "NEW MESSAGE", mirror + lipgloss, kawaii desk with milk carton + Game Boy + sparkles). The page also violated LoveSpark rule #3 (no Sparky on it) and rule #12 (no OpenDyslexic loaded).
