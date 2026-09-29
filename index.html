@@ -433,6 +433,47 @@ nav {
 }
 .stat-l { font-family: 'Press Start 2P', monospace; font-size: 7px; letter-spacing: 3px; color: rgba(255,240,248,.35); margin-top: 8px; display: block; }
 
+.pause-notice {
+  position: relative; z-index: 3;
+  max-width: 1180px;
+  margin: 48px auto 0;
+  padding: 0 48px;
+}
+.pause-panel {
+  padding: 28px 32px 30px;
+  border: 1px solid rgba(255,229,102,.32);
+  background:
+    linear-gradient(135deg, rgba(255,229,102,.10), rgba(14,0,32,.92) 54%, rgba(0,240,255,.06)),
+    rgba(6,0,15,.94);
+  box-shadow: 0 24px 70px rgba(255,20,147,.12), inset 0 0 0 1px rgba(255,255,255,.03);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.pause-kicker {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--yellow);
+  margin-bottom: 12px;
+  text-shadow: 0 0 14px rgba(255,229,102,.45);
+}
+.pause-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: .9;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.pause-copy {
+  max-width: 860px;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: .5px;
+  color: rgba(255,240,248,.62);
+}
+.pause-copy + .pause-copy { margin-top: 8px; }
+
 .s-head { text-align: center; margin-bottom: 72px; }
 .s-tag { font-family: 'Press Start 2P', monospace; font-size: 8px; letter-spacing: 5px; color: var(--cyan); text-shadow: 0 0 14px var(--cyan); display: block; margin-bottom: 18px; }
 .s-title {
@@ -495,6 +536,7 @@ a.gcard-play:focus-visible { opacity: 1; outline: 3px solid var(--hot); outline-
 .gb-arcade { background: var(--hot); color: #fff; }
 .gb-chill  { background: var(--cyan); color: var(--bg); }
 .gb-soon   { background: rgba(255,229,102,.15); border: 1px solid var(--yellow); color: var(--yellow); }
+.gb-paused { background: rgba(255,229,102,.15); border: 1px solid var(--yellow); color: var(--yellow); }
 .gcard-play {
   position: absolute; inset: 0; z-index: 3;
   display: flex; align-items: center; justify-content: center;
@@ -520,6 +562,7 @@ a.gcard-play:focus-visible { opacity: 1; outline: 3px solid var(--hot); outline-
 .gstatus { font-family: 'Press Start 2P', monospace; font-size: 7px; letter-spacing: 1px; }
 .gs-live { color: #7fff7f; text-shadow: 0 0 10px #7fff7f; }
 .gs-soon { color: var(--yellow); text-shadow: 0 0 10px var(--yellow); }
+.gs-paused { color: var(--yellow); text-shadow: 0 0 10px var(--yellow); }
 
 .ext-wrap {
   position: relative; z-index: 3;
@@ -575,6 +618,8 @@ footer {
   nav { padding: 14px 20px; }
   .nav-links { display: none; }
   .games-wrap, .ext-wrap { padding: 60px 20px; }
+  .pause-notice { margin-top: 32px; padding: 0 20px; }
+  .pause-panel { padding: 24px 22px 26px; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1323,7 +1368,7 @@ footer {
         <div class="kw-mirror-slide" data-game="lovespark-island">
           <div class="kw-mirror-emoji">🏝️</div>
           <div class="kw-mirror-game-name">LoveSpark Island</div>
-          <div class="kw-mirror-game-meta">nurture-sim · STEAM</div>
+          <div class="kw-mirror-game-meta">nurture-sim · PAUSED</div>
         </div>
       </div>
       <span class="kw-mirror-deco s1" aria-hidden="true"><svg><use href="#kw-svg-sparkle"/></svg></span>
@@ -1386,6 +1431,15 @@ footer {
   <div class="stat"><span class="stat-n">0</span><span class="stat-l">Ads. Ever.</span></div>
   <div class="stat"><span class="stat-n">💖</span><span class="stat-l">Built w/ Love</span></div>
 </div>
+
+<section class="pause-notice" aria-labelledby="pause-title">
+  <div class="pause-panel">
+    <span class="pause-kicker">// CURRENT FOCUS</span>
+    <h2 class="pause-title" id="pause-title">Game development is paused</h2>
+    <p class="pause-copy">I’m currently not pursuing game development. LoveSpark Island and Tokyo Neon Drift are on pause because I don’t have time to focus on them.</p>
+    <p class="pause-copy">I’ll resume development once frontier models are more capable or I have extra tokens to spare. My focus lies elsewhere for now.</p>
+  </div>
+</section>
 
 <section class="games-wrap" id="games">
   <div class="s-head">
@@ -1452,15 +1506,15 @@ footer {
       <div class="gcard">
         <div class="gcard-thumb">
           <div class="gcard-thumb-emoji">🏝️</div>
-          <div class="gbadge gb-soon">STEAM</div>
-          <div class="gcard-play"><a href="#" class="play-cta">WISHLIST</a></div>
+          <div class="gbadge gb-paused">PAUSED</div>
+          <div class="gcard-play" aria-hidden="true"><span class="play-cta">PAUSED</span></div>
         </div>
         <div class="gcard-body">
           <div class="gcard-title">LoveSpark Island</div>
-          <p class="gcard-desc">Care for Sparkies — pink fluffy creatures who thrive on your love. Feed them, comfort them, build shelter on their island. Keep them happy and they multiply. Neglect them… and they remember. A cosy nurture-survival sim with emergent stories, pixel art, and enough emotional weight to ruin your evening. Coming to Steam.</p>
+          <p class="gcard-desc">Care for Sparkies — pink fluffy creatures who thrive on your love. Feed them, comfort them, build shelter on their island. Keep them happy and they multiply. Neglect them… and they remember. Development is paused for now.</p>
           <div class="gcard-foot">
             <div class="gtags"><span class="gtag">NURTURE-SIM</span><span class="gtag">PIXEL ART</span><span class="gtag">SPARKIES</span></div>
-            <span class="gstatus gs-soon">◐ COMING SOON</span>
+            <span class="gstatus gs-paused">◒ PAUSED</span>
           </div>
         </div>
       </div>
@@ -1494,8 +1548,8 @@ footer {
       </a>
       <div class="ecard" style="border-color:rgba(255,229,102,.18);">
         <span class="ecard-icon">✨</span>
-        <div class="ecard-name">More Soon</div>
-        <div class="ecard-desc">New extension games dropping as part of the LoveSpark suite. Follow along to be first to know.</div>
+        <div class="ecard-name">Paused For Now</div>
+        <div class="ecard-desc">Live games stay available, but new game development is not an active focus right now.</div>
       </div>
     </div>
   </div>
