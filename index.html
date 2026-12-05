@@ -474,6 +474,39 @@ nav {
 }
 .pause-copy + .pause-copy { margin-top: 8px; }
 
+/* ═══ LANGUAGE WORLDS (2026-12-05): the Kotoba worlds, ported from lovespark.love's Sneak Peeks panels. Immersive
+   worlds, not arcade games: each panel is a <details> dropdown (zero JS) with the world's story and its full shots. */
+.worlds-wrap { position: relative; z-index: 3; padding: 96px 48px 40px; max-width: 1080px; margin: 0 auto; }
+.worlds-wrap .s-head { margin-bottom: 36px; }
+.worlds-intro { max-width: 720px; margin: 0 auto 40px; font-size: 15px; line-height: 1.75; color: rgba(255,240,248,.82); text-align: center; text-wrap: pretty; }
+.worlds-intro p { margin: 0 0 14px; }
+.worlds-intro strong { color: var(--soft); font-weight: 500; }
+details.world { border-top: 1px solid rgba(255,110,180,.18); }
+details.world:last-of-type { border-bottom: 1px solid rgba(255,110,180,.18); }
+details.world > summary { display: flex; align-items: center; gap: 14px; padding: 20px 6px; cursor: pointer; list-style: none; user-select: none; transition: background-color 150ms ease; }
+details.world > summary::-webkit-details-marker { display: none; }
+details.world > summary::marker { display: none; }
+details.world > summary:hover { background-color: rgba(255,110,180,.06); }
+details.world > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.world-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: 2px; color: var(--white); margin: 0; line-height: 1.05; font-weight: 400; min-width: 0; overflow-wrap: anywhere; }
+.world-title [lang] { font-family: 'DM Mono', monospace; font-size: .5em; letter-spacing: 1px; color: var(--soft); margin-left: 6px; white-space: nowrap; }
+.world-count { font-family: 'Press Start 2P', monospace; font-size: 8px; letter-spacing: 2px; color: var(--cyan); white-space: nowrap; }
+.world-count::after { content: " SHOTS"; }
+.world-rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,110,180,.6), transparent); min-width: 12px; }
+.world-chevron { color: var(--pink); transition: transform 220ms ease; }
+details.world[open] > summary .world-chevron { transform: rotate(90deg); }
+details.world[open] > .world-body { padding: 6px 0 40px; }
+.world-story { max-width: 720px; margin: 0 auto 26px; font-size: 15px; line-height: 1.75; color: rgba(255,240,248,.86); overflow-wrap: anywhere; }
+.world-story p { margin: 0 0 12px; }
+.world-story strong { color: var(--soft); font-weight: 500; }
+.world-story a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.world-story [lang="ja"], .world-shot figcaption [lang="ja"] { line-break: strict; word-break: keep-all; }
+.world-shot { margin: 0 auto; max-width: 920px; }
+.world-shot + .world-shot { margin-top: 28px; }
+.world-shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,110,180,.28); box-shadow: 0 16px 50px rgba(255,20,147,.14); background: #0e0020; }
+.world-shot figcaption { font-size: 12px; line-height: 1.6; color: rgba(255,240,248,.62); text-align: center; margin: 10px 0 0; }
+@media (max-width: 900px) { .worlds-wrap { padding: 72px 20px 24px; } details.world > summary { gap: 10px; padding: 16px 4px; } }
+
 .s-head { text-align: center; margin-bottom: 72px; }
 .s-tag { font-family: 'Press Start 2P', monospace; font-size: 8px; letter-spacing: 5px; color: var(--cyan); text-shadow: 0 0 14px var(--cyan); display: block; margin-bottom: 18px; }
 .s-title {
@@ -1284,11 +1317,12 @@ footer {
 <div id="cur2"></div>
 <canvas id="stars-canvas"></canvas>
 <div class="vgrid"></div>
-<div class="particles" id="particles"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
 
 <nav>
   <a href="#" class="nav-logo">LS<em>✦</em>GAMES</a>
   <ul class="nav-links">
+    <li><a href="#worlds">Worlds</a></li>
     <li><a href="#games">Arcade</a></li>
     <li><a href="#extensions">Extensions</a></li>
     <li><a href="https://lovespark.love">← Main Suite</a></li>
@@ -1435,10 +1469,227 @@ footer {
 <section class="pause-notice" aria-labelledby="pause-title">
   <div class="pause-panel">
     <span class="pause-kicker">// CURRENT FOCUS</span>
-    <h2 class="pause-title" id="pause-title">Game development is paused</h2>
+    <h2 class="pause-title" id="pause-title">Arcade game development is paused</h2>
     <p class="pause-copy">I’m currently not pursuing game development. LoveSpark Island and Tokyo Neon Drift are on pause because I don’t have time to focus on them.</p>
-    <p class="pause-copy">I’ll resume development once frontier models are more capable or I have extra tokens to spare. My focus lies elsewhere for now.</p>
+    <p class="pause-copy">I’ll resume development once frontier models are more capable or I have extra tokens to spare. My focus lies elsewhere for now: on the language worlds below.</p>
   </div>
+</section>
+
+<section class="worlds-wrap" id="worlds" aria-labelledby="worlds-title">
+  <div class="s-head">
+    <span class="s-tag">// IMMERSIVE WORLDS</span>
+    <h2 class="s-title" id="worlds-title">Language Worlds</h2>
+  </div>
+  <div class="worlds-intro">
+    <p>These sit with the games, but they aren't really games. They're <strong>immersive worlds</strong>: places where you learn a language by living in it, talking to the people there and needing the words to get by.</p>
+    <p>The goal is learning, so there are no cheap dopamine tricks. Maybe a little XP one day, but mostly it's about getting the basics and the foundation right, and letting the immersion do the teaching.</p>
+    <p>Later, once I've worked out the architecture and the AI models are good enough, the characters may become people you can really talk with.</p>
+  </div>
+    <details class="world" id="world-kotoba-village">
+    <summary>
+      <h3 class="world-title">🏮 Kotoba Village <span lang="ja">ことばの村</span></h3>
+      <span class="world-count">6</span>
+      <span class="world-rule" aria-hidden="true"></span>
+      <span class="world-chevron" aria-hidden="true">▸</span>
+    </summary>
+    <div class="world-body">
+      <div class="world-story">
+        <p><strong>A work in progress.</strong> An Edo-era village where the conversations <em>are</em> the Japanese lesson.
+        You learn words because you need them: to get a room, buy dango, or train at the dōjō.</p>
+        <p>Japanese first, with English that fades as you improve and no rōmaji, from your first hiragana to around JLPT N4.
+        Every line is spoken by Japanese voices I trained on my own PC.</p>
+        <p>Inspired by Samurai Champloo and <a href="https://messenger.abeto.co/" target="_blank" rel="noopener">Messenger</a>
+        by Abeto. These shots are from its first nine hours, on 13 November 2026.</p>
+      </div>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-01.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="The Kotoba Village Edo street by day: two rows of painted wooden townhouses with tiled roofs, noren curtains, bonsai, barrels and a red parasol, cart ruts in the road, a mountain at the end, and the Traveller in a dark cloak and straw kasa walking away from the camera">
+        <figcaption>The Edo street by day: painted townhouses, cart ruts, and you, the Traveller, in a straw kasa.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-02.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Kotoba Village at dusk: a vermilion torii with a plaque reading 言葉 stands at the end of the street under an orange and violet sky, stone lanterns and paper lanterns glowing, the Traveller walking toward it">
+        <figcaption>Dusk at the torii, its plaque reading 言葉 (words). The lanterns light up as the sun sets.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-03.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Talking to Hana-sensei at the inn at dusk: a silver-haired swordswoman in a white gi and black pleated hakama stands under two glowing 宿 lanterns and a 旅籠 noren; a dialogue box reads こんにちは。どうじょう へ ようこそ。 with the English underneath">
+        <figcaption>Hana-sensei at the inn: こんにちは。どうじょう へ ようこそ。(Hello. Welcome to the dōjō.)</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-04.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Talking to Yuki outside the bath house by day: a woman with teal braids in a pale-blue wave-pattern yukata stands by the 女湯 noren and a red parasol; the dialogue box reads おゆ、あついですよ。">
+        <figcaption>Yuki at the bath house: おゆ、あついですよ。(The water's hot, you know.)</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-05.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Aoi, the shrine attendant, in a white kosode and vermilion hakama, standing on the street at dusk with the bath house and its chimney behind her">
+        <figcaption>Aoi, the shrine attendant, on the street at dusk.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-village/kotoba-village-06.jpg"
+             width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Hanauri, the flower seller, with long chestnut twin-tailed hair, a light-green flowered kimono and a white apron, standing on the sunny street">
+        <figcaption>Hanauri, the flower seller.</figcaption>
+      </figure>
+    </div>
+    </details>
+
+    <details class="world" id="world-kotoba-seoul">
+    <summary>
+      <h3 class="world-title">🌃 LoveSpark Seoul <span lang="ko">서울</span></h3>
+      <span class="world-count">6</span>
+      <span class="world-rule" aria-hidden="true"></span>
+      <span class="world-chevron" aria-hidden="true">▸</span>
+    </summary>
+    <div class="world-body">
+      <div class="world-story">
+        <p><strong>Not ready yet.</strong> The Korean world of Kotoba: Hongdae at night, built from real map data with a neon
+        LoveSpark coat of paint.</p>
+        <p>You learn Korean by being there: read the signs, order at the café, ask the way. Its ten neighbours are game
+        characters, and they'll be powered by AI.</p>
+        <p><strong>Still to do:</strong> train its Korean voice models, finish the day-by-day course, and make the download
+        lighter.</p>
+      </div>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-01.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A Hongdae street at night in LoveSpark Seoul: shopfronts glowing orange, neon signs in Hangul, a parked car on the wet reflective road, and you, in a holographic bucket hat, purple hair and a lime rain shell, walking away from the camera">
+        <figcaption>Your first street: wet asphalt, neon Hangul, and every sign a word to learn.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-02.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A neighbour with salt-and-pepper hair in a coral hiking jacket stands under a glowing pink 노래방 sign beside a bright convenience store, while you walk up the street toward him">
+        <figcaption>동수 아저씨 outside the 노래방 (karaoke room), in the hiking jacket half of Korea's uncles wear.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-03.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="The green 홍대입구역 station sign at night with high-rise towers behind, a neighbour in a lavender jacket waiting by the exit and you, in the holographic bucket hat, in the foreground">
+        <figcaption>은지 at Hongik University station (홍대입구역), where the city begins.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-04.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A wide crossing in Hongdae: zebra stripes and a yellow centre line on the wet road, a pharmacy sign reading 약국, a neighbour in a varsity jacket on the pavement and you walking toward her">
+        <figcaption>서연 by the crossing, under the 약국 (pharmacy) sign.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-05.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="An older neighbour in an oat cardigan and a bucket hat stands by a lit shopfront and a row of bicycles, seen past your shoulder and purple hair">
+        <figcaption>상철 할아버지 (grandpa Sangcheol), in a cardigan and bucket hat, on his evening walk.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-seoul/kotoba-seoul-06.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="Your turn at the convenience store in LoveSpark Seoul: 지훈 in black techwear stands by the shop window, you in the holographic bucket hat face him, and a talk box asks what you pay for milk, with three choices: 천 원, 이천 원, 오천 원, each with its romanisation and English">
+        <figcaption>Your turn: 지훈 has told you the prices, now you pay for the milk.</figcaption>
+      </figure>
+    </div>
+    </details>
+
+    <details class="world" id="world-ciyu">
+    <summary>
+      <h3 class="world-title">🏙️ Ciyu <span lang="zh">词语村</span></h3>
+      <span class="world-count">6</span>
+      <span class="world-rule" aria-hidden="true"></span>
+      <span class="world-chevron" aria-hidden="true">▸</span>
+    </summary>
+    <div class="world-body">
+      <div class="world-story">
+        <p><strong>An early slice.</strong> The Mandarin world of Kotoba: a neon, Chongqing-style city wrapped round a tiny
+        planet.</p>
+        <p>You learn in the teahouse, the market and the temple, with tone marks over the hanzi and English underneath. Its
+        neighbours are game characters, and they'll be powered by AI.</p>
+        <p><strong>Still to do:</strong> train Mandarin voice models that get the tones right, and build the full course.</p>
+      </div>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-01.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="The neon 词语村 gate of Ciyu at night: a dark pagoda-roofed archway outlined in cyan and gold light, two red lanterns marked 词, the teahouse glowing beyond it, and you, in a black suit with glowing cyan trim, standing in front">
+        <figcaption>The gate, 词语村 (Ciyu, the village of words), where you arrive.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-02.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="The Ciyu teahouse at the north pole of the little planet: a two-storey pagoda with lit windows and red lanterns under strings of lights, framed by the dark pillars of the overpass, with tall violet towers behind">
+        <figcaption>The teahouse at the top of the world, seen from under the overpass.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-03.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A Ciyu side street: stilt houses with warm yellow windows, a stone stair climbing on the left, cables and lanterns strung across the lane, and the teahouse roof in the distance">
+        <figcaption>A side street climbing the hill, Chongqing-style: stairs, stilts and cables.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-04.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A small temple with curved roofs outlined in pale neon and two red lanterns marked 庙, standing on an open square against a skyline of distant towers">
+        <figcaption>The temple, 庙 (miào), on the far side of the planet.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-05.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="A lane in Ciyu at night: a long string of lights and lanterns crossing over the street, market stalls glowing in the distance, and a building sign reading 宾馆 on the left">
+        <figcaption>Lanterns over the lane down to the market.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/ciyu/ciyu-06.jpg"
+             width="1440" height="900" loading="lazy" decoding="async"
+             alt="Your turn in Ciyu under the neon 词语村 gate: a talk box asks you to tell Boss Wu the tea is very good, with three choices in hanzi with pinyin and English: 水很好, 茶很好, 庙很好">
+        <figcaption>Your turn: tell 吴老板 his tea is very good (茶很好).</figcaption>
+      </figure>
+    </div>
+    </details>
+
+    <details class="world" id="world-kotoba-rio">
+    <summary>
+      <h3 class="world-title">🌊 Morro das Palavras</h3>
+      <span class="world-count">4</span>
+      <span class="world-rule" aria-hidden="true"></span>
+      <span class="world-chevron" aria-hidden="true">▸</span>
+    </summary>
+    <div class="world-body">
+      <div class="world-story">
+        <p><strong>Paused for now.</strong> The Brazilian Portuguese world of Kotoba; the name means "hill of words". Rio's
+        Arpoador, Ipanema and Cantagalo, built from real map and elevation data.</p>
+        <p>The lessons are ones you could use on a real trip: ordering at a kiosk, asking the way, greeting the neighbours.</p>
+        <p><strong>Still to do:</strong> train its Brazilian Portuguese voice models and finish its characters and lessons. It
+        comes back after Seoul.</p>
+      </div>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-rio/kotoba-rio-01.jpg"
+             width="1600" height="900" loading="lazy" decoding="async"
+             alt="The black-and-white wave-pattern pavement of the Rio beachfront promenade running between tall palm trunks and the road, with the beach, the sea and green hills behind">
+        <figcaption>The calçadão: the famous wave pavement, laid stone by stone in code.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-rio/kotoba-rio-02.jpg"
+             width="1600" height="900" loading="lazy" decoding="async"
+             alt="The view from the Arpoador rocks across the blue bay to the long curve of Ipanema beach, its line of apartment blocks and the twin peaks of the green hills beyond">
+        <figcaption>From the Arpoador rocks to the whole curve of Ipanema.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-rio/kotoba-rio-03.jpg"
+             width="1600" height="900" loading="lazy" decoding="async"
+             alt="Colourful stacked houses on the Cantagalo hill, painted pink, teal, orange, blue and brick with blue water tanks on the roofs, looking down over the city and the sea">
+        <figcaption>Houses on the hill, each with its blue water tank on the roof.</figcaption>
+      </figure>
+      <figure class="world-shot">
+        <img src="assets/worlds/kotoba-rio/kotoba-rio-04.jpg"
+             width="1600" height="900" loading="lazy" decoding="async"
+             alt="An aerial view of the whole Rio world: the Arpoador point, Ipanema and Copacabana beaches, the dense city between them and the forested hills rising behind">
+        <figcaption>The whole map from above: real streets, real hills, real coastline.</figcaption>
+      </figure>
+    </div>
+    </details>
 </section>
 
 <section class="games-wrap" id="games">
