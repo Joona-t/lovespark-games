@@ -12,13 +12,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@The_Null_Path">
   <link rel="icon" href="assets/sparky_v4.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Mono&amp;family=Press+Start+2P&amp;display=swap">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f1e8fb">
+  <link rel="stylesheet" href="showcase.css?v=pastel">
+  <script src="assets/glyph-field.js" defer></script>
 </head>
 <body>
+  <canvas id="glyphField" aria-hidden="true"></canvas>
   <header>
     <a class="brand" href="https://lovespark.love">
-      <img src="assets/sparky_v4.png" width="50" height="44" alt="">LoveSpark
+      <img src="assets/studio/heart.svg" width="24" height="24" alt="">LoveSpark
     </a>
     <nav aria-label="Showcase">
       <a href="#showcase">Studio</a>
@@ -27,7 +30,9 @@
   </header>
   <main>
     <div class="intro">
-      <h1>LoveSpark <em>Games</em></h1>
+      <img class="mascot" src="assets/sparky_v4.png" width="185" height="164" alt="">
+      <h1>LoveSpark Games</h1>
+      <img class="handheld" src="assets/studio/handheld.svg" width="136" height="192" alt="">
       <div class="updates">
         <p>I’ll be sharing clips and progress updates as I build these games.</p>
         <div class="social">
@@ -43,7 +48,7 @@
       </div>
     </div>
     <section id="showcase" aria-labelledby="studio-title">
-      <h2 id="studio-title">In development</h2>
+      <h2 id="studio-title"><span>In development</span></h2>
       <article id="shinobi">
         <a class="shot" href="assets/studio/shinobi.jpg" aria-label="Enlarge Shinobi screenshot">
           <img src="assets/studio/shinobi.jpg" width="1600" height="900"
@@ -70,7 +75,7 @@
       </article>
     </section>
     <section id="worlds" aria-labelledby="worlds-title">
-      <h2 id="worlds-title">Language Worlds</h2>
+      <h2 id="worlds-title"><span>Language Worlds</span></h2>
       <article id="world-kotoba-village">
         <a class="shot" href="assets/worlds/kotoba-village/kotoba-village-02.jpg" aria-label="Enlarge Kotoba Village screenshot">
           <img src="assets/worlds/kotoba-village/kotoba-village-02.jpg" width="1600" height="1000" loading="lazy"
