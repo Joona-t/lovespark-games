@@ -117,6 +117,14 @@ h2 {
 h2::before, h2::after { content: ''; flex: 1; border-top: 2px dashed #c73e6e58; }
 h2 span { padding: 10px 18px; }
 h2 span::before, h2 span::after { content: '✦'; margin: 0 10px; color: var(--rose); }
+.studio-note {
+  grid-column: 1 / -1;
+  max-width: 760px;
+  margin: 0 auto;
+  font: 14px/1.8 OpenDyslexic, system-ui, sans-serif;
+  text-align: center;
+  text-wrap: pretty;
+}
 #worlds { margin-top: 62px; }
 article {
   border: 1px solid #fff; border-radius: 26px; padding: 10px;
@@ -189,6 +197,7 @@ body:has(dialog[open]) { overflow: hidden; }
   article { padding: 7px; border-radius: 22px; }
   .caption { margin: 16px 10px 10px; flex-direction: row; align-items: center; }
   .caption span { font-size: 12px; padding: 5px 9px; }
+  .studio-note { font-size: 13px; text-align: left; }
   article p { margin: 0 10px 14px; font-size: 13px; }
   #worlds, footer { margin-top: 40px; }
 }
