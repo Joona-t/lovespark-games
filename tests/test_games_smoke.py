@@ -16,7 +16,7 @@ def test_showcase_screenshots():
     screenshots = set()
     for game_id, game in games:
         images = re.findall(r'<img\b[^>]*src="([^"]+)"', game)
-        assert len(images) == (2 if game_id == "shinobi" else 1)
+        assert len(images) == {"shinobi": 2, "steezy": 5}.get(game_id, 1)
         for src in images:
             path = urlsplit(src).path
             assert (ROOT / path).is_file()

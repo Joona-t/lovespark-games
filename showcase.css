@@ -187,6 +187,19 @@ dialog button {
 body:has(dialog[open]) { overflow: hidden; }
 
 #shinobi, #steezy { grid-column: 1 / -1; }
+.steezy-shots {
+  display: grid; grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.steezy-shots .shot:first-child { grid-column: span 2; }
+.steezy-shots .shot:not(:first-child) svg {
+  bottom: 6px; right: 6px; width: 26px; height: 26px; padding: 6px;
+}
+.ultimate {
+  position: absolute; bottom: 12px; left: 12px; padding: 6px 12px;
+  color: var(--berry); background: #fff4e6; border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+}
 @media (min-width: 701px) {
   #showcase article {
     display: grid;
@@ -194,9 +207,9 @@ body:has(dialog[open]) { overflow: hidden; }
     column-gap: 12px;
   }
   #shinobi .caption, #shinobi p { grid-column: 1 / -1; }
-  #steezy { grid-template-rows: 1fr 1fr; }
-  #steezy .shot { grid-row: 1 / 3; align-self: center; }
-  #steezy .caption { align-self: end; }
+  #steezy .caption, #steezy p { grid-column: 1 / -1; }
+  .steezy-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steezy-shots .shot:first-child { grid-row: span 2; align-self: center; }
 
   #worlds .shot img { aspect-ratio: 8/5; object-fit: cover; }
 }
