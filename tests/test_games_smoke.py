@@ -11,17 +11,18 @@ def test_games_entry_present():
 
 def test_showcase_screenshots():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    games = re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S)
+    games = re.findall(r'<article id="([^"]+)">(.*?)</article>', html, re.S)
     assert len(games) == 6
     screenshots = set()
-    for game in games:
+    for game_id, game in games:
         images = re.findall(r'<img\b[^>]*src="([^"]+)"', game)
-        assert len(images) == 1
-        src = images[0]
-        assert (ROOT / urlsplit(src).path).is_file()
-        assert f'href="{src}"' in game
-        screenshots.add(src)
-    assert len(screenshots) == len(games)
+        assert len(images) == (2 if game_id == "shinobi" else 1)
+        for src in images:
+            path = urlsplit(src).path
+            assert (ROOT / path).is_file()
+            assert f'href="{src}"' in game
+            assert path not in screenshots
+            screenshots.add(path)
 
 
 def test_original_vanity_art_is_present():
