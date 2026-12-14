@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 
 def test_games_entry_present():
@@ -17,7 +18,7 @@ def test_showcase_screenshots():
         images = re.findall(r'<img\b[^>]*src="([^"]+)"', game)
         assert len(images) == 1
         src = images[0]
-        assert (ROOT / src).is_file()
+        assert (ROOT / urlsplit(src).path).is_file()
         assert f'href="{src}"' in game
         screenshots.add(src)
     assert len(screenshots) == len(games)
