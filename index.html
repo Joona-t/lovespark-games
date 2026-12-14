@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/sparky_v4.png">
   <link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f1e8fb">
-  <link rel="stylesheet" href="showcase.css?v=steezy">
+  <link rel="stylesheet" href="showcase.css?v=vanity">
   <script src="assets/glyph-field.js" defer></script>
 </head>
 <body>
@@ -30,9 +30,25 @@
   </header>
   <main>
     <div class="intro">
-      <img class="mascot" src="assets/sparky_v4.png" width="185" height="164" alt="">
       <h1>LoveSpark Games</h1>
-      <img class="handheld" src="assets/studio/handheld.svg" width="136" height="192" alt="">
+      <div class="vanity">
+        <img class="milk" src="assets/studio/milk.svg" alt="">
+        <a class="phone" href="#steezy" aria-label="See Steezy">
+          <img src="assets/studio/nokia.svg" alt="">
+        </a>
+        <a class="moon" href="assets/waifu.png" aria-label="Enlarge the Moon card">
+          <picture>
+            <source type="image/webp" srcset="assets/studio/moon.webp">
+            <img src="assets/waifu.png" width="1024" height="1536" alt="The Moon card, a pink-haired girl with a crescent moon on her forehead surrounded by stars and planets.">
+          </picture>
+        </a>
+        <img class="mascot" src="assets/sparky_v4.png" alt="Sparky, the smiling LoveSpark mascot, giving two thumbs up.">
+        <a class="handheld" href="#showcase" aria-label="Explore the games">
+          <img src="assets/studio/handheld.svg" alt="">
+        </a>
+        <img class="palette" src="assets/studio/palette.svg" alt="">
+        <img class="bow" src="assets/studio/bow.svg" alt="">
+      </div>
       <div class="updates">
         <p>I’ll be sharing clips and progress updates as I build these games.</p>
         <div class="social">
@@ -131,17 +147,18 @@
     <a href="https://lovespark.love">← LoveSpark</a>
     <a href="#">Back to top ↑</a>
   </footer>
-  <dialog aria-label="Screenshot viewer">
-    <form method="dialog"><button aria-label="Close screenshot" autofocus>×</button></form>
+  <dialog aria-label="Image viewer">
+    <form method="dialog"><button aria-label="Close image" autofocus>×</button></form>
   </dialog>
   <script>
     const viewer = document.querySelector('dialog');
     if (viewer.showModal) {
-      document.querySelectorAll('.shot').forEach(link => {
+      document.querySelectorAll('.shot, .moon').forEach(link => {
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           const image = link.querySelector('img').cloneNode();
+          image.src = link.getAttribute('href');
           image.loading = 'eager';
           viewer.querySelector('img')?.remove();
           viewer.append(image);

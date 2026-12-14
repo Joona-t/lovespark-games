@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280">
+      <!-- charm strap -->
+      <path d="M155,12 Q172,16 170,32" stroke="#C73E6E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- charm kitty -->
+      <circle cx="172" cy="40" r="9" fill="#FFE4F4"/>
+      <path d="M165,32 L168,36 M179,32 L176,36" stroke="#C73E6E" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="169" cy="40" r="1.2" fill="#3A1F4B"/>
+      <circle cx="175" cy="40" r="1.2" fill="#3A1F4B"/>
+      <path d="M170,43 Q172,44 174,43" stroke="#C73E6E" stroke-width=".8" fill="none" stroke-linecap="round"/>
+      <!-- phone body -->
+      <rect x="14" y="20" width="140" height="250" rx="28" fill="#FF6FA8"/>
+      <rect x="14" y="20" width="140" height="250" rx="28" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <!-- glossy top highlight -->
+      <path d="M28,30 Q40,28 84,28" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- speaker -->
+      <rect x="64" y="34" width="40" height="4" rx="2" fill="#C73E6E"/>
+      <!-- screen -->
+      <rect x="26" y="48" width="116" height="70" rx="6" fill="#B6E8C9"/>
+      <rect x="26" y="48" width="116" height="70" rx="6" fill="none" stroke="#3A6E4A" stroke-width="2"/>
+      <!-- screen inner shine -->
+      <rect x="30" y="52" width="60" height="6" fill="rgba(255,255,255,.4)"/>
+      <!-- d-pad area -->
+      <circle cx="84" cy="142" r="20" fill="#FFE4C8"/>
+      <circle cx="84" cy="142" r="20" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <path d="M84,132 L84,138 M84,146 L84,152 M74,142 L80,142 M88,142 L94,142" stroke="#C73E6E" stroke-width="2" stroke-linecap="round"/>
+      <!-- keypad -->
+      <g fill="#FFE4C8" stroke="#C73E6E" stroke-width="1.5">
+        <rect x="28" y="174" width="34" height="20" rx="10"/>
+        <rect x="67" y="174" width="34" height="20" rx="10"/>
+        <rect x="106" y="174" width="34" height="20" rx="10"/>
+        <rect x="28" y="200" width="34" height="20" rx="10"/>
+        <rect x="67" y="200" width="34" height="20" rx="10"/>
+        <rect x="106" y="200" width="34" height="20" rx="10"/>
+        <rect x="28" y="226" width="34" height="20" rx="10"/>
+        <rect x="67" y="226" width="34" height="20" rx="10"/>
+        <rect x="106" y="226" width="34" height="20" rx="10"/>
+      </g>
+      <g fill="#3A1F4B" font-family="monospace" font-size="9" text-anchor="middle">
+        <text x="45" y="188">1</text><text x="84" y="188">2</text><text x="123" y="188">3</text>
+        <text x="45" y="214">4</text><text x="84" y="214">5</text><text x="123" y="214">6</text>
+        <text x="45" y="240">7</text><text x="84" y="240">8</text><text x="123" y="240">9</text>
+      </g>
+      <g fill="#274938" text-anchor="middle" font-family="monospace" font-weight="bold">
+        <text x="84" y="78" font-size="15">NEW GAME</text>
+        <text x="84" y="99" font-size="18">STEEZY</text>
+      </g>
+</svg>
