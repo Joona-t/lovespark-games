@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 160">
+      <!-- carton top triangle -->
+      <path d="M14,22 L96,22 L96,40 L14,40 Z" fill="#FFD6E8"/>
+      <path d="M14,22 L55,8 L96,22 L55,30 Z" fill="#FFC0DA"/>
+      <!-- carton body -->
+      <rect x="14" y="40" width="82" height="108" fill="#FFE4F4"/>
+      <rect x="14" y="40" width="82" height="108" fill="none" stroke="#C73E6E" stroke-width="2"/>
+      <!-- glossy highlight -->
+      <rect x="22" y="46" width="6" height="90" fill="rgba(255,255,255,.5)"/>
+      <!-- "milk" label -->
+      <text x="55" y="62" fill="#9D4EDD" font-family="'Bebas Neue', sans-serif" font-size="14" text-anchor="middle" letter-spacing="2">milk</text>
+      <!-- kitty face -->
+      <g transform="translate(55,98)">
+        <!-- head -->
+        <circle cx="0" cy="0" r="18" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#C73E6E" stroke-width="1.5"/>
+        <!-- ears -->
+        <path d="M-14,-12 L-10,-22 L-4,-14 Z" fill="#FFFFFF" stroke="#C73E6E" stroke-width="1.5"/>
+        <path d="M14,-12 L10,-22 L4,-14 Z" fill="#FFFFFF" stroke="#C73E6E" stroke-width="1.5"/>
+        <!-- ear pink -->
+        <path d="M-11,-15 L-9,-20 L-7,-15 Z" fill="#FF8FB1"/>
+        <path d="M11,-15 L9,-20 L7,-15 Z" fill="#FF8FB1"/>
+        <!-- eyes -->
+        <circle cx="-6" cy="-2" r="1.6" fill="#3A1F4B"/>
+        <circle cx="6" cy="-2" r="1.6" fill="#3A1F4B"/>
+        <!-- nose + mouth -->
+        <path d="M-1,4 L1,4 L0,5 Z" fill="#FF5C8A"/>
+        <path d="M0,5 Q-3,8 -5,6 M0,5 Q3,8 5,6" stroke="#3A1F4B" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <!-- cheeks -->
+        <circle cx="-10" cy="3" r="2" fill="#FFC0DA" opacity=".7"/>
+        <circle cx="10" cy="3" r="2" fill="#FFC0DA" opacity=".7"/>
+        <!-- whiskers -->
+        <path d="M-10,2 L-16,1 M-10,4 L-16,5 M10,2 L16,1 M10,4 L16,5" stroke="#3A1F4B" stroke-width=".6" stroke-linecap="round"/>
+      </g>
+      <!-- FRESH label badge -->
+      <g transform="translate(76,134) rotate(-12)">
+        <rect x="-18" y="-7" width="36" height="14" rx="4" fill="#FF5C8A"/>
+        <text x="0" y="3" fill="#FFF4E6" font-family="monospace" font-size="7" text-anchor="middle" font-weight="bold">FRESH</text>
+      </g>
+    </svg>

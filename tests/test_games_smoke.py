@@ -21,3 +21,13 @@ def test_showcase_screenshots():
         assert f'href="{src}"' in game
         screenshots.add(src)
     assert len(screenshots) == len(games)
+
+
+def test_original_vanity_art_is_present():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    vanity = html.split('<div class="vanity">', 1)[1].split('</div>', 1)[0]
+    for asset in ("sparky_v4.png", "waifu.png", "studio/milk.svg", "studio/nokia.svg",
+                  "studio/handheld.svg", "studio/palette.svg", "studio/bow.svg"):
+        assert f'src="assets/{asset}"' in vanity
+        assert (ROOT / "assets" / asset).is_file()
+    assert 'href="assets/waifu.png"' in vanity
