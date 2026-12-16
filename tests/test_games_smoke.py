@@ -16,11 +16,11 @@ def test_showcase_screenshots():
     screenshots = set()
     for game_id, game in games:
         images = re.findall(r'<img\b[^>]*src="([^"]+)"', game)
-        assert len(images) == {"shinobi": 2, "steezy": 5}.get(game_id, 1)
+        assert len(images) == {"steezy-skate": 4, "shinobi": 2, "steezy": 5}.get(game_id, 1)
         for src in images:
             path = urlsplit(src).path
             assert (ROOT / path).is_file()
-            if game_id != "steezy-skate":
+            if path != "assets/studio/steezy-skate.jpg":
                 assert f'href="{src}"' in game
             assert path not in screenshots
             screenshots.add(path)

@@ -188,6 +188,20 @@ body:has(dialog[open]) { overflow: hidden; }
 
 #steezy-skate { scroll-margin-top: 20px; }
 #steezy-skate > * { grid-column: 1 / -1; }
+.skate-stills {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+}
+.skate-stills span {
+  position: absolute; left: 8px; bottom: 8px; padding: 4px 8px;
+  background: #351931e8; color: white; font: 12px var(--mono); border-radius: 12px;
+}
+.skate-stills .shot svg { width: 26px; height: 26px; bottom: 8px; right: 8px; padding: 6px; }
+@media (max-width: 700px) {
+  .skate-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skate-stills .shot:first-child { grid-column: span 2; }
+  .skate-stills .shot:not(:first-child) svg { top: 6px; right: 6px; }
+  .skate-stills span { font-size: 11px; }
+}
 .skate-preview, #steezy-skate iframe {
   display: block; position: relative; width: 100%; aspect-ratio: 16/9;
   border: 0; border-radius: 17px;

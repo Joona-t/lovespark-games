@@ -38,3 +38,6 @@ Checks: `scripts/check_page_layout.py` added (copied from Joona-t.github.io, ope
 
 ## 2026-12-15 · Steezy Skate gameplay preview
 Steezy Skate now has its own Works in progress entry. A local cover links to the video without JavaScript and opens the privacy-enhanced YouTube player on activation. Updated the six-entry smoke test to cover the seventh entry and check the video ID. Four tests passed and the layout check found no problems at seven widths. Verified keyboard and mouse playback in Chrome.
+
+## 2026-12-16 · Steezy Skate city screenshots
+Added three gameplay frames beneath The Null Path preview. Each opens in the existing image viewer. Verified the keyboard player and all three enlarged images at 390 and 1280 px. Four tests passed and the seven-width layout check found no problems.
