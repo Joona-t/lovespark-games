@@ -69,7 +69,8 @@
     a.font = (FONT_PX * dpr) + 'px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
     a.textAlign = 'center'; a.textBaseline = 'middle';
     a.fillStyle = currentInk;
-    for (var i = 1; i < RAMP.length; i++) {
+    var i;
+    for (i = 1; i < RAMP.length; i++) {
       a.globalAlpha = 0.55 + 0.45 * i / (RAMP.length - 1);   // denser glyphs carry a touch more ink
       a.fillText(RAMP[i], i * cw + cw / 2, ch / 2);
     }
@@ -109,8 +110,9 @@
     var half = Math.min(530, W * 0.5), cx = W / 2, floor = W < 760 ? 0.5 : 0.32;
     colMask = new Float32Array(cols);
     colX = new Int32Array(cols);
-    for (var c = 0; c < cols; c++) {
-      var px = c * CELL_W;
+    var c, px;
+    for (c = 0; c < cols; c++) {
+      px = c * CELL_W;
       colMask[c] = floor + (1 - floor) * smooth(half * 0.55, half * 1.08, Math.abs(px + CELL_W / 2 - cx));
       colX[c] = Math.round(px * dpr);
     }
@@ -124,17 +126,18 @@
     var cw = Math.ceil(CELL_W * dpr), ch = Math.ceil(CELL_H * dpr);
     var top = Math.floor(drift), frac = drift - top;
     var rampLen = RAMP.length;
-    for (var r = r0; r < r1; r++) {
-      var gy = r + top, y = Math.round(r * CELL_H * dpr), rowOff = r * cols, bRow = (gy & 3) * 4;
-      var fy = gy + frac;
-      for (var c = 0; c < cols; c++) {
-        var s = field(c, fy, t) * colMask[c];
+    var r, c, gy, y, rowOff, bRow, fy, s, g, i, x;
+    for (r = r0; r < r1; r++) {
+      gy = r + top; y = Math.round(r * CELL_H * dpr); rowOff = r * cols; bRow = (gy & 3) * 4;
+      fy = gy + frac;
+      for (c = 0; c < cols; c++) {
+        s = field(c, fy, t) * colMask[c];
         s = s * 1.45 - 0.02 + (BAYER[bRow + (c & 3)] / 16 - 0.5) * 0.22;
-        var g = Math.max(0, Math.min(rampLen - 1, Math.floor(s * rampLen)));
-        var i = rowOff + c;
+        g = Math.max(0, Math.min(rampLen - 1, Math.floor(s * rampLen)));
+        i = rowOff + c;
         if (g === prev[i]) continue;
         prev[i] = g;
-        var x = colX[c];
+        x = colX[c];
         if (!full) ctx.clearRect(x, y, cw, ch);
         if (g) ctx.drawImage(atlas, g * cw, 0, cw, ch, x, y, cw, ch);
       }
@@ -152,7 +155,7 @@
   // canvas is still opacity: 0, eliminating the ~50 ms long task on page load.
   function drawInitialChunked() {
     cancelSlice();
-    if (!on) return;
+    if (!on || document.hidden) return;
     if (needsResize || !colMask) resize();
     var n = cols * rows;
     prev = new Uint8Array(n).fill(255);
@@ -162,7 +165,7 @@
     var step = Math.max(12, Math.ceil(rows / 4));
     function tick() {
       sliceRaf = 0;
-      if (!on) { prev = null; return; }
+      if (!on || document.hidden) { prev = null; return; }
       var end = Math.min(rows, sliceRow + step);
       drawRows(sliceNow, sliceRow, end, true);
       sliceRow = end;
@@ -197,37 +200,49 @@
     if (!document.documentElement.classList.contains('is-theme-wipe') && now - lastFrame >= 1000 / FPS) { lastFrame = now; draw(now); }
     raf = requestAnimationFrame(loop);
   }
+  function stopLoop() {
+    cancelSlice();
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
   function scheduleLoop() {
     if (!reduce.matches && !document.hidden && !raf) raf = requestAnimationFrame(loop);
   }
   function start() {
     cancelSlice();
-    if (!on) return;
+    if (!on || document.hidden) return;
     if (needsResize || !colMask) resize();
     draw(performance.now());
     canvas.classList.add('on');
     scheduleLoop();
   }
+  function onVisibilityChange() {
+    if (document.hidden) stopLoop();
+    else start();
+  }
 
   refreshOn();
   // Wait 2 rAFs so Chromium commits Frame 1 (FCP/LCP hero) before allocating & filling the background canvas.
-  requestAnimationFrame(function () {
+  if (!document.hidden) {
     requestAnimationFrame(function () {
-      if (on) drawInitialChunked();
-      else canvas.classList.add('on');
+      if (document.hidden) return;
+      requestAnimationFrame(function () {
+        if (document.hidden) return;
+        if (on) drawInitialChunked();
+        else canvas.classList.add('on');
+      });
     });
-  });
+  }
 
   var rt = 0;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
     rt = setTimeout(function () {
-      if (!on) { needsResize = true; return; }
+      if (!on || document.hidden) { needsResize = true; return; }
       resize(); start();
     }, 120);
   });
   window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
-  document.addEventListener('visibilitychange', start);
+  document.addEventListener('visibilitychange', onVisibilityChange);
   if (reduce.addEventListener) reduce.addEventListener('change', start);
   new MutationObserver(function () {
     var t = readTheme();
